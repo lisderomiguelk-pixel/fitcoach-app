@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PulleyS Athlete</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f7f7f6;
+  --surface: #ffffff;
+  --border: #e8e8e6;
+  --border-light: #f0f0ee;
+  --text-1: #111110;
+  --text-2: #6b6b68;
+  --text-3: #9b9b98;
+  --accent: #4F7FFF;
+  --accent-bg: #EEF2FF;
+  --green: #3B6D11;
+  --green-bg: #EAF3DE;
+  --amber: #854F0B;
+  --amber-bg: #FAEEDA;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+  --purple: #534AB7;
+  --purple-bg: #EEEDFE;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --mob-width: 390px;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #e8e8e6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 48px;
+}
+
+/* ── HEADER EXTERNO ── */
+.ext-header {
+  width: 100%; max-width: 640px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px 20px;
+}
+.ext-logo { font-size: 15px; font-weight: 500; color: var(--text-1); }
+.ext-logo span { color: var(--accent); }
+.ext-logo small { font-size: 11px; color: var(--text-3); font-weight: 400; margin-left: 6px; }
+.ext-badge {
+  font-size: 11px; padding: 4px 10px; border-radius: 20px;
+  background: var(--surface); border: 0.5px solid var(--border); color: var(--text-3);
+}
+
+/* ── PHONE SHELL ── */
+.phone {
+  width: var(--mob-width); background: var(--bg);
+  border-radius: 44px; overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.08);
+  position: relative;
+  min-height: 812px;
+  display: flex; flex-direction: column;
+}
+
+/* Notch */
+.phone-notch {
+  background: var(--surface); height: 44px;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+  flex-shrink: 0;
+}
+.notch-pill { width: 120px; height: 32px; background: #111; border-radius: 20px; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--surface); padding: 10px 20px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 0.5px solid var(--border-light);
+  flex-shrink: 0;
+}
+.topbar-left { display: flex; align-items: center; gap: 8px; }
+.user-av {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--amber-bg); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500; color: var(--amber);
+}
+.topbar-name { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.topbar-org  { font-size: 10px; color: var(--text-3); }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.topbar-right i { font-size: 20px; color: var(--text-2); }
+.notif-wrap { position: relative; }
+.notif-dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; position: absolute; top: -2px; right: -2px; }
+
+/* ── SCROLL CONTENT ── */
+.scroll-content {
+  flex: 1; overflow-y: auto; padding: 0;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 72px;
+}
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--surface); border-top: 0.5px solid var(--border);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 8px 0 20px; z-index: 100;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 9px; color: var(--text-3); cursor: pointer; transition: color 0.15s;
+  padding: 4px 0;
+}
+.nav-item i { font-size: 22px; }
+.nav-item.active { color: var(--accent); }
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ════════════ SHARED COMPONENTS ════════════ */
+
+/* Hero card — dark */
+.hero-card {
+  background: var(--text-1); margin: 16px; border-radius: var(--radius-lg);
+  padding: 18px 20px; position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(79,127,255,0.12);
+}
+.hero-eyebrow { font-size: 10px; color: #666; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.hero-title   { font-size: 18px; font-weight: 500; color: #fff; letter-spacing: -0.01em; margin-bottom: 3px; }
+.hero-sub     { font-size: 12px; color: #888; }
+.hero-right   { position: absolute; top: 18px; right: 20px; text-align: right; }
+.hero-big     { font-size: 32px; font-weight: 500; color: #fff; letter-spacing: -0.03em; line-height: 1; }
+.hero-big-label { font-size: 10px; color: #666; margin-top: 3px; }
+
+/* Progress bar */
+.prog-wrap { margin-top: 14px; }
+.prog-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.prog-label span { font-size: 11px; color: #888; }
+.prog-label strong { font-size: 11px; color: #fff; }
+.prog-track { height: 4px; background: #333; border-radius: 2px; }
+.prog-fill  { height: 4px; border-radius: 2px; background: var(--accent); }
+
+/* Section headers */
+.sec-header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; margin-bottom: 10px; }
+.sec-title   { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.sec-action  { font-size: 12px; color: var(--accent); cursor: pointer; }
+
+/* Cards */
+.card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 16px; margin: 0 16px 12px;
+}
+.card-title { font-size: 13px; font-weight: 500; color: var(--text-1); margin-bottom: 12px; }
+
+/* Next session card */
+.next-session {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); margin: 0 16px 12px; overflow: hidden;
+}
+.ns-top {
+  padding: 14px 16px 10px;
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.ns-eyebrow { font-size: 10px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.ns-name    { font-size: 15px; font-weight: 500; color: var(--text-1); margin-bottom: 2px; }
+.ns-detail  { font-size: 12px; color: var(--text-3); }
+.ns-time    { text-align: right; flex-shrink: 0; }
+.ns-time-val { font-size: 22px; font-weight: 500; color: var(--text-1); letter-spacing: -0.02em; line-height: 1; }
+.ns-time-day { font-size: 10px; color: var(--text-3); margin-top: 2px; }
+.ns-bottom {
+  border-top: 0.5px solid var(--border-light);
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+.ns-stat {
+  padding: 10px 16px; display: flex; align-items: center; gap: 8px;
+  border-right: 0.5px solid var(--border-light);
+}
+.ns-stat:last-child { border-right: none; }
+.ns-stat i { font-size: 16px; color: var(--accent); }
+.ns-stat-label { font-size: 10px; color: var(--text-3); }
+.ns-stat-val   { font-size: 12px; font-weight: 500; color: var(--text-1); }
+
+/* Coach card */
+.coach-card {
+  background: var(--accent-bg); border: 0.5px solid #C4D5F8;
+  border-radius: var(--radius-lg); padding: 14px 16px; margin: 0 16px 12px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.coach-av {
+  width: 38px; height: 38px; border-radius: 50%; background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 500; color: #fff; flex-shrink: 0;
+}
+.coach-label  { font-size: 10px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.coach-name   { font-size: 13px; font-weight: 500; color: #111; margin-bottom: 6px; }
+.coach-bubble {
+  background: var(--surface); border-radius: var(--radius-md);
+  padding: 10px 12px; font-size: 12px; color: var(--text-2); line-height: 1.5;
+  border: 0.5px solid #C4D5F8;
+}
+.coach-meta { font-size: 10px; color: var(--accent); margin-top: 6px; }
+
+/* Row items */
+.row-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 0.5px solid var(--border-light);
+}
+.row-item:last-child { border-bottom: none; padding-bottom: 0; }
+.row-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; flex-shrink: 0;
+}
+.row-icon {
+  width: 30px; height: 30px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.row-name { font-size: 13px; font-weight: 500; color: var(--text-1); }
+.row-sub  { font-size: 11px; color: var(--text-3); }
+.row-right { margin-left: auto; text-align: right; flex-shrink: 0; }
+.row-val  { font-size: 12px; font-weight: 500; color: var(--text-1); }
+.row-sub-r { font-size: 10px; color: var(--text-3); }
+
+/* Badges */
+.badge { font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
+.badge-green  { background: var(--green-bg);  color: var(--green); }
+.badge-amber  { background: var(--amber-bg);  color: var(--amber); }
+.badge-blue   { background: var(--accent-bg); color: var(--accent); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); }
+.badge-dark   { background: var(--text-1);    color: #fff; }
+
+/* Logros / achievements */
+.logro-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 0.5px solid var(--border-light);
+}
+.logro-row:last-child { border-bottom: none; }
+.logro-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--amber-bg); display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.logro-name { font-size: 12px; font-weight: 500; color: var(--text-1); }
+.logro-date { font-size: 10px; color: var(--text-3); }
+.logro-new  { font-size: 10px; font-weight: 500; color: var(--accent); margin-left: auto; }
+
+/* Metrics row */
+.metrics-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 12px; }
+.metric-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px;
+}
+.mc-label { font-size: 10px; color: var(--text-3); margin-bottom: 4px; }
+.mc-val   { font-size: 22px; font-weight: 500; color: var(--text-1); letter-spacing: -0.02em; line-height: 1; }
+.mc-delta { font-size: 10px; margin-top: 5px; display: flex; align-items: center; gap: 3px; }
+.mc-delta.good { color: var(--green); }
+.mc-delta.warn { color: var(--amber); }
+.mc-delta i { font-size: 11px; }
+
+/* Occ bars */
+.occ-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 0.5px solid var(--border-light); }
+.occ-row:last-child { border-bottom: none; }
+.occ-name { font-size: 12px; color: var(--text-1); min-width: 110px; }
+.occ-bar-wrap { flex: 1; height: 5px; background: var(--border); border-radius: 3px; }
+.occ-bar-fill { height: 5px; border-radius: 3px; }
+.occ-pct { font-size: 11px; font-weight: 500; color: var(--text-2); min-width: 32px; text-align: right; }
+
+/* Chart bars */
+.chart-bars { display: flex; align-items: flex-end; gap: 5px; }
+.chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.chart-bar { width: 100%; border-radius: 3px 3px 0 0; background: var(--accent-bg); }
+.chart-bar.filled  { background: var(--accent); }
+.chart-bar.current { background: var(--text-1); }
+.chart-month { font-size: 8px; color: var(--text-3); }
+
+/* Feed posts */
+.feed-post { padding: 14px 0; border-bottom: 0.5px solid var(--border-light); }
+.feed-post:last-child { border-bottom: none; }
+.feed-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.feed-av { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; flex-shrink: 0; }
+.feed-author { font-size: 13px; font-weight: 500; color: var(--text-1); }
+.feed-role   { font-size: 10px; color: var(--text-3); }
+.feed-time   { font-size: 10px; color: var(--text-3); margin-left: auto; }
+.feed-text   { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+.feed-logro  {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--amber-bg); border: 0.5px solid #FAC775;
+  border-radius: var(--radius-md); padding: 6px 10px; margin-top: 8px;
+  font-size: 11px; font-weight: 500; color: var(--amber);
+}
+.feed-actions { display: flex; gap: 14px; margin-top: 10px; }
+.feed-act { font-size: 11px; color: var(--text-3); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.feed-act i { font-size: 14px; }
+.feed-act.liked { color: var(--red); }
+
+/* Desafio card */
+.desafio-card {
+  background: var(--text-1); border-radius: var(--radius-lg);
+  padding: 16px; margin: 0 16px 12px;
+}
+.des-label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.des-name  { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 6px; }
+.des-sub   { font-size: 12px; color: #888; margin-bottom: 14px; }
+.des-prog  { display: flex; align-items: center; gap: 10px; }
+.des-track { flex: 1; height: 5px; background: #333; border-radius: 3px; }
+.des-fill  { height: 5px; background: var(--accent); border-radius: 3px; }
+.des-pct   { font-size: 12px; font-weight: 500; color: var(--accent); }
+.des-stats { display: flex; gap: 16px; margin-top: 12px; }
+.des-stat  { font-size: 10px; color: #666; }
+.des-stat strong { font-size: 14px; font-weight: 500; color: #fff; display: block; }
+
+/* Entrenamiento session card */
+.session-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); margin: 0 16px 12px; overflow: hidden;
+}
+.sc-header {
+  padding: 14px 16px 12px; border-bottom: 0.5px solid var(--border-light);
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.sc-type   { font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.sc-name   { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.sc-detail { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.sc-exercises { padding: 0 16px; }
+.sc-ex {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0;
+  border-bottom: 0.5px solid var(--border-light);
+}
+.sc-ex:last-child { border-bottom: none; }
+.sc-ex-num { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: var(--text-3); flex-shrink: 0; }
+.sc-ex-name   { font-size: 13px; font-weight: 500; color: var(--text-1); }
+.sc-ex-detail { font-size: 11px; color: var(--text-3); }
+.sc-ex-right  { margin-left: auto; font-size: 11px; color: var(--text-3); }
+
+/* Streak pill */
+.streak-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--green-bg); border: 0.5px solid #C0DD97;
+  border-radius: 20px; padding: 4px 10px; margin: 0 16px 12px;
+  font-size: 11px; font-weight: 500; color: var(--green);
+}
+.streak-pill i { font-size: 13px; }
+
+/* Perfil */
+.perfil-header {
+  padding: 20px 20px 16px; display: flex; align-items: center; gap: 14px;
+  border-bottom: 0.5px solid var(--border-light);
+}
+.perfil-av {
+  width: 52px; height: 52px; border-radius: 50%; background: var(--amber-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 500; color: var(--amber);
+}
+.perfil-name  { font-size: 16px; font-weight: 500; color: var(--text-1); }
+.perfil-since { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.perfil-org   { font-size: 11px; color: var(--accent); margin-top: 3px; font-weight: 500; }
+
+.perfil-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-bottom: 0.5px solid var(--border-light);
+}
+.perfil-stat {
+  padding: 14px 0; text-align: center;
+  border-right: 0.5px solid var(--border-light);
+}
+.perfil-stat:last-child { border-right: none; }
+.perfil-stat-val   { font-size: 20px; font-weight: 500; color: var(--text-1); letter-spacing: -0.02em; }
+.perfil-stat-label { font-size: 10px; color: var(--text-3); margin-top: 2px; }
+
+.perfil-section { padding: 14px 20px; border-bottom: 0.5px solid var(--border-light); }
+.perfil-section-title { font-size: 11px; font-weight: 500; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+.perfil-row {
+  display: flex; align-items: center; gap: 10px; padding: 9px 0;
+  border-bottom: 0.5px solid var(--border-light); cursor: pointer;
+}
+.perfil-row:last-child { border-bottom: none; }
+.perfil-row i { font-size: 18px; color: var(--text-3); }
+.perfil-row-label { font-size: 13px; color: var(--text-1); }
+.perfil-row-val { margin-left: auto; font-size: 12px; color: var(--text-3); }
+.perfil-row-chevron { font-size: 14px; color: var(--text-3); }
+
+/* Section spacing */
+.spacer { height: 20px; }
+.spacer-sm { height: 12px; }
+
+/* ── TRAINING TABS ── */
+.train-tab {
+  flex: 1; text-align: center; padding: 8px 4px;
+  border-radius: 9px; font-size: 12px; font-weight: 500;
+  color: var(--text-2); cursor: pointer; transition: all .15s;
+}
+.train-tab.active {
+  background: var(--surface); color: var(--text-1);
+  box-shadow: 0 1px 4px rgba(0,0,0,.09);
+}
+
+/* ── RUTINA CARD ── */
+.rutina-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px;
+  cursor: pointer; transition: border-color .15s;
+}
+.rutina-card:active { opacity: .85; }
+.rutina-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.rutina-icon {
+  width: 38px; height: 38px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.rutina-name { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.rutina-meta { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.rutina-info { flex: 1; }
+.rutina-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.rtag { font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 10px; }
+.rtag-blue   { background: var(--accent-bg);  color: var(--accent); }
+.rtag-green  { background: var(--green-bg);   color: var(--green); }
+.rtag-amber  { background: var(--amber-bg);   color: var(--amber); }
+.rtag-purple { background: var(--purple-bg);  color: var(--purple); }
+.rtag-default{ background: var(--bg);         color: var(--text-2); }
+
+/* ── CREAR RUTINA ── */
+.create-field { margin-bottom: 14px; }
+.create-label { font-size: 11px; font-weight: 500; color: var(--text-2); display: block; margin-bottom: 6px; }
+.create-input {
+  width: 100%; padding: 11px 14px; border: 0.5px solid var(--border);
+  border-radius: var(--radius-md); font-size: 14px; color: var(--text-1);
+  background: var(--surface); outline: none; font-family: inherit;
+  transition: border-color .15s;
+}
+.create-input:focus { border-color: var(--accent); }
+.create-input::placeholder { color: var(--text-3); }
+
+/* ── BLOQUE ── */
+.bloque-wrap {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); margin-bottom: 12px; overflow: hidden;
+}
+.bloque-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-bottom: 0.5px solid var(--border-light);
+  background: var(--bg);
+}
+.bloque-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--text-1); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 500; flex-shrink: 0;
+}
+.bloque-name-input {
+  flex: 1; border: none; background: transparent;
+  font-size: 13px; font-weight: 500; color: var(--text-1);
+  outline: none; font-family: inherit;
+}
+.bloque-name-input::placeholder { color: var(--text-3); font-weight: 400; }
+.bloque-del { font-size: 16px; color: var(--text-3); cursor: pointer; padding: 2px; }
+.bloque-del:active { color: var(--red); }
+.bloque-exs { padding: 0 14px; }
+.ex-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 0; border-bottom: 0.5px solid var(--border-light);
+}
+.ex-row:last-child { border-bottom: none; }
+.ex-drag { font-size: 16px; color: var(--text-3); flex-shrink: 0; }
+.ex-name-input {
+  flex: 1.8; border: none; border-bottom: 0.5px solid var(--border);
+  padding: 4px 0; font-size: 13px; color: var(--text-1);
+  background: transparent; outline: none; font-family: inherit;
+  min-width: 0;
+}
+.ex-name-input:focus { border-color: var(--accent); }
+.ex-name-input::placeholder { color: var(--text-3); }
+.ex-mini-input {
+  width: 44px; border: 0.5px solid var(--border); border-radius: 6px;
+  padding: 5px 6px; font-size: 12px; text-align: center;
+  color: var(--text-1); background: var(--bg); outline: none;
+  font-family: inherit;
+}
+.ex-mini-input:focus { border-color: var(--accent); background: var(--surface); }
+.ex-mini-label { font-size: 10px; color: var(--text-3); text-align: center; margin-top: 2px; }
+.ex-mini-wrap { display: flex; flex-direction: column; align-items: center; }
+.ex-note-input {
+  width: 60px; border: 0.5px solid var(--border); border-radius: 6px;
+  padding: 5px 6px; font-size: 12px; color: var(--text-1);
+  background: var(--bg); outline: none; font-family: inherit;
+}
+.ex-note-input:focus { border-color: var(--accent); background: var(--surface); }
+.ex-note-input::placeholder { color: var(--text-3); font-size: 11px; }
+.ex-del-btn { font-size: 15px; color: var(--text-3); cursor: pointer; flex-shrink: 0; }
+.ex-del-btn:active { color: var(--red); }
+.add-ex-btn {
+  display: flex; align-items: center; gap: 6px; padding: 10px 14px;
+  font-size: 12px; color: var(--accent); cursor: pointer;
+  border-top: 0.5px solid var(--border-light);
+}
+.add-ex-btn i { font-size: 14px; }
+.add-block-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px; border: 0.5px dashed var(--border);
+  border-radius: var(--radius-lg); font-size: 13px; font-weight: 500;
+  color: var(--accent); cursor: pointer; margin-bottom: 14px;
+  background: var(--surface);
+}
+.add-block-btn:active { background: var(--accent-bg); }
+.btn-primary {
+  width: 100%; padding: 14px; background: var(--text-1); color: #fff;
+  border-radius: var(--radius-md); font-size: 14px; font-weight: 500;
+  text-align: center; cursor: pointer; margin-bottom: 10px;
+}
+.btn-primary:active { opacity: .8; }
+.btn-secondary {
+  width: 100%; padding: 12px; background: transparent; color: var(--text-3);
+  border-radius: var(--radius-md); font-size: 13px;
+  text-align: center; cursor: pointer; margin-bottom: 10px;
+}
+
+/* ── DETAIL PANEL ── */
+.detail-panel {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+  width: 390px; max-height: 85vh; background: var(--surface);
+  border-radius: 20px 20px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.15);
+  z-index: 500; transition: transform .3s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.detail-panel.open { transform: translateX(-50%) translateY(0); }
+.dp-handle {
+  width: 36px; height: 4px; border-radius: 2px; background: var(--border);
+  margin: 10px auto 0; flex-shrink: 0;
+}
+.dp-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 14px 18px 12px; border-bottom: 0.5px solid var(--border-light);
+  flex-shrink: 0;
+}
+.dp-eyebrow { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+.dp-title { font-size: 17px; font-weight: 500; letter-spacing: -.01em; color: var(--text-1); }
+.dp-close {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--text-2); cursor: pointer; flex-shrink: 0;
+}
+.dp-body { overflow-y: auto; padding: 16px 18px 32px; flex: 1; }
+.panel-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.3);
+  z-index: 499; display: none; opacity: 0; transition: opacity .3s;
+}
+.panel-overlay.show { display: block; opacity: 1; }
+
+/* ── BLOQUE DETAIL (panel view) ── */
+.dp-bloque { margin-bottom: 18px; }
+.dp-bloque-title {
+  font-size: 11px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--text-3); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.dp-bloque-title::after { content:''; flex:1; height:.5px; background:var(--border); }
+.dp-ex {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 0.5px solid var(--border-light);
+}
+.dp-ex:last-child { border-bottom: none; }
+.dp-ex-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; color: var(--text-3); flex-shrink: 0;
+}
+.dp-ex-name { font-size: 13px; font-weight: 500; color: var(--text-1); }
+.dp-ex-det  { font-size: 11px; color: var(--text-3); }
+.dp-ex-note { margin-left: auto; font-size: 11px; color: var(--text-2); flex-shrink: 0; }
+
+/* ── OBJETIVOS & PRs ── */
+.obj-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px;
+  cursor: pointer; transition: border-color .15s;
+}
+.obj-card:active { opacity: .85; }
+.obj-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.obj-cat-icon {
+  width: 32px; height: 32px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.obj-nombre { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.obj-valores { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.obj-pct-label { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--text-1); flex-shrink: 0; }
+.obj-bar-row { display: flex; align-items: center; gap: 10px; }
+.obj-upd-btn {
+  margin-top: 10px; padding: 7px; background: var(--bg);
+  border-radius: var(--radius-md); font-size: 12px; font-weight: 500;
+  color: var(--accent); text-align: center;
+  border: 0.5px solid var(--border);
+}
+.obj-completed {
+  background: var(--green-bg); border-color: #B0D680;
+}
+.obj-completed .obj-nombre { color: var(--green); }
+
+.pr-card {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; background: var(--surface);
+  border: 0.5px solid var(--border);
+  margin-bottom: 8px; border-radius: var(--radius-lg);
+  cursor: pointer; transition: border-color .15s;
+}
+.pr-card:last-child { margin-bottom: 0; }
+.pr-card:active { opacity: .85; }
+.pr-trophy {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.pr-name { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.pr-date { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.pr-valor { font-size: 18px; font-weight: 500; color: var(--text-1); text-align: right; line-height: 1; }
+.pr-diff  { font-size: 11px; color: var(--green); text-align: right; margin-top: 2px; }
+.pr-diff.neutral { color: var(--text-3); }
+
+/* category selector */
+.cat-opt {
+  padding: 10px 12px; border: 0.5px solid var(--border);
+  border-radius: var(--radius-md); font-size: 12px; font-weight: 500;
+  color: var(--text-2); cursor: pointer; transition: all .15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.cat-opt i { font-size: 15px; }
+.cat-opt.active { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+
+/* ── ENCUESTA ── */
+.enc-pregunta {
+  padding: 14px 0; border-bottom: 0.5px solid var(--border-light);
+}
+.enc-pregunta:last-child { border-bottom: none; }
+.enc-num {
+  font-size: 10px; font-weight: 500; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px;
+}
+.enc-texto { font-size: 13px; font-weight: 500; color: var(--text-1); line-height: 1.4; }
+.enc-escala-wrap { margin-top: 10px; }
+.enc-escala { display: flex; gap: 8px; }
+.enc-num-btn {
+  flex: 1; height: 40px; border-radius: var(--radius-md);
+  border: 0.5px solid var(--border); background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 500; color: var(--text-2);
+  cursor: pointer; transition: all .15s;
+}
+.enc-num-btn:active { transform: scale(.95); }
+.enc-num-btn.sel { background: var(--text-1); color: #fff; border-color: var(--text-1); }
+.enc-radio {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border: 0.5px solid var(--border);
+  border-radius: var(--radius-md); font-size: 13px; color: var(--text-2);
+  cursor: pointer; transition: all .15s; flex: 1;
+}
+.enc-radio-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 1.5px solid var(--border); flex-shrink: 0; transition: all .15s;
+}
+.enc-radio.active { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+.enc-radio.active .enc-radio-dot { border-color: var(--accent); background: var(--accent); }
+
+/* ── MOD ROW (used in privacidad panel) ── */
+.mod-row { display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--border-light); }
+.mod-row:last-child { border-bottom:none; }
+.mod-ic { width:36px;height:36px;border-radius:var(--radius-m);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0; }
+.mod-nm { font-size:13px;font-weight:500;color:var(--text-1); }
+.mod-de { font-size:11px;color:var(--text-3);margin-top:1px; }
+.tog { width:40px;height:22px;border-radius:11px;background:var(--border);cursor:pointer;transition:background .2s;position:relative;flex-shrink:0;margin-left:auto; }
+.tog.on { background:var(--green); }
+.tog::after { content:'';width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2); }
+.tog.on::after { left:21px; }
+
+/* ── AGENDAR SESIÓN ── */
+.ag-hora-btn {
+  padding: 10px 4px; border: 0.5px solid var(--border);
+  border-radius: var(--radius-md); text-align: center;
+  font-size: 13px; font-weight: 500; color: var(--text-2);
+  background: var(--bg); cursor: pointer; transition: all .15s;
+}
+.ag-hora-btn:active { opacity: .8; }
+.ag-hora-btn.sel { background: var(--text-1); color: #fff; border-color: var(--text-1); }
+.ag-rutina-sel {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px; background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: var(--radius-lg);
+  margin-bottom: 10px; cursor: pointer; transition: border-color .15s;
+}
+.ag-rutina-sel:active { opacity: .85; }
+.ag-rutina-sel:hover { border-color: var(--accent); }
+.sesion-agendada-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; background: var(--surface);
+  border: 0.5px solid var(--border); border-radius: var(--radius-lg);
+  margin-bottom: 8px;
+}
+.sesion-agendada-item:last-child { margin-bottom: 0; }
+.sa-fecha-badge {
+  min-width: 42px; text-align: center; flex-shrink: 0;
+}
+.sa-fecha-dia { font-size: 18px; font-weight: 500; color: var(--text-1); line-height: 1; }
+.sa-fecha-mes { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+.sa-divider { width: 0.5px; height: 36px; background: var(--border-light); flex-shrink: 0; }
+.sa-cancel { font-size: 11px; color: var(--text-3); cursor: pointer; padding: 4px; flex-shrink: 0; }
+.sa-cancel:active { color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="ext-header">
+  <div class="ext-logo">Pulley<span>S</span> <small>Athlete · prototipo mobile-first</small></div>
+  <div class="ext-badge">v1 · 5 pantallas navegables</div>
+</div>
+
+<div class="phone">
+  <div class="phone-notch"><div class="notch-pill"></div></div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="user-av">LR</div>
+      <div>
+        <div class="topbar-name">Lucas Romero</div>
+        <div class="topbar-org">CrossFit Norte</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="notif-wrap" onclick="abrirNotificaciones()" style="cursor:pointer;">
+        <i class="ti ti-bell"></i>
+        <div class="notif-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL CONTENT -->
+  <div class="scroll-content">
+
+
+    <!-- ══════════════════════════════
+         SCREEN: INICIO — FEED SOCIAL
+    ══════════════════════════════ -->
+    <div class="screen active" id="screen-inicio">
+
+      <!-- Feed topbar: stories + compose -->
+      <div style="background:var(--surface);border-bottom:0.5px solid var(--border-light);padding:10px 0 0;">
+
+        <!-- Stories row -->
+        <div style="display:flex;gap:12px;padding:0 16px 12px;overflow-x:auto;">
+          <!-- Tu historia -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;">
+            <div style="position:relative;">
+              <div style="width:48px;height:48px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--amber);border:2px solid var(--surface);">LR</div>
+              <div style="position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;background:var(--accent);border-radius:50%;border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;"><i class="ti ti-plus" style="font-size:10px;color:#fff;"></i></div>
+            </div>
+            <div style="font-size:9px;color:var(--text-3);text-align:center;">Vos</div>
+          </div>
+          <!-- Stories de otros — con ring de color si tienen novedad -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#fff;border:2.5px solid var(--accent);box-shadow:0 0 0 2px var(--surface);">MG</div>
+            <div style="font-size:9px;color:var(--text-1);font-weight:500;">Martín</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--purple);border:2.5px solid var(--purple);box-shadow:0 0 0 2px var(--surface);">CB</div>
+            <div style="font-size:9px;color:var(--text-1);font-weight:500;">Claudia</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--green);border:2.5px solid var(--green);box-shadow:0 0 0 2px var(--surface);">PL</div>
+            <div style="font-size:9px;color:var(--text-1);font-weight:500;">Paula</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--red-bg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--red);border:2px solid var(--border);box-shadow:0 0 0 2px var(--surface);">FO</div>
+            <div style="font-size:9px;color:var(--text-3);">Franco</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;">
+            <div style="width:48px;height:48px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--amber);border:2px solid var(--border);box-shadow:0 0 0 2px var(--surface);">NR</div>
+            <div style="font-size:9px;color:var(--text-3);">Natalia</div>
+          </div>
+        </div>
+
+        <!-- Compose bar -->
+        <div style="padding:0 16px 12px;display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--amber);flex-shrink:0;">LR</div>
+          <div style="flex:1;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:8px 14px;font-size:13px;color:var(--text-3);">¿Qué querés compartir?</div>
+          <i class="ti ti-camera" style="font-size:20px;color:var(--text-3);"></i>
+        </div>
+      </div>
+
+      <!-- Desafío activo — sticky card -->
+      <div style="padding:10px 16px 0;">
+        <div style="background:var(--text-1);border-radius:var(--radius-lg);padding:12px 14px;display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:#222;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-flame" style="font-size:18px;color:var(--accent);"></i></div>
+          <div style="flex:1;">
+            <div style="font-size:10px;color:#666;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:2px;">Desafío activo · 18 días restantes</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;">Racha de junio · 48 participantes</div>
+            <div style="height:3px;background:#333;border-radius:2px;margin-top:7px;"><div style="height:3px;background:var(--accent);border-radius:2px;width:40%;"></div></div>
+          </div>
+          <div style="font-size:12px;color:var(--accent);font-weight:500;flex-shrink:0;">#7 →</div>
+        </div>
+      </div>
+
+      <!-- FEED POSTS -->
+      <div style="padding:0 16px;">
+
+        <!-- POST 1 — Coach announcement -->
+        <div style="padding:16px 0;border-bottom:0.5px solid var(--border-light);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0;">MG</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">Martín Gómez</div>
+              <div style="font-size:10px;color:var(--accent);font-weight:500;">Coach · CrossFit Norte</div>
+            </div>
+            <div style="font-size:10px;color:var(--text-3);">hace 1h</div>
+          </div>
+          <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">Esta semana arrancamos el ciclo de fuerza de 6 semanas. Si querés seguimiento extra, avisame antes de la sesión. ¡A romperla! 💪</div>
+          <!-- Reactions -->
+          <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">👊 <span>41</span></div>
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">🔥 <span>18</span></div>
+            <div data-postid="1" style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-bg);border:0.5px solid #C4D5F8;border-radius:20px;padding:4px 10px;font-size:12px;color:var(--accent);cursor:pointer;" onclick="toggleReaccion(this,0)">+ Reaccionar</div>
+          </div>
+          <div style="display:flex;gap:16px;">
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-message" style="font-size:14px;"></i><span style="cursor:pointer;" onclick="abrirComentarios(1,'15 comentarios')">15 comentarios</span></div>
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-share" style="font-size:14px;"></i>Compartir</div>
+          </div>
+        </div>
+
+        <!-- POST 2 — PR de Lucas (logro generado automáticamente) -->
+        <div style="padding:16px 0;border-bottom:0.5px solid var(--border-light);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--amber);flex-shrink:0;">LR</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">Lucas Romero <span style="font-weight:400;color:var(--text-3);">· vos</span></div>
+              <div style="font-size:10px;color:var(--text-3);">hace 3h</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">¡Nuevo PR en sentadilla! 110 kg. 3 meses de trabajo con Martín. Imposible sin este equipo.</div>
+          <!-- Logro card embebido -->
+          <div style="background:linear-gradient(135deg,#FAEEDA,#FFF7ED);border:0.5px solid #FAC775;border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-trophy" style="font-size:18px;color:#fff;"></i></div>
+            <div>
+              <div style="font-size:10px;color:var(--amber);font-weight:500;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Nuevo PR desbloqueado</div>
+              <div style="font-size:14px;font-weight:500;color:var(--text-1);">Sentadilla — 110 kg</div>
+              <div style="font-size:11px;color:var(--text-3);">+10 kg vs marca anterior</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">🏆 <span>24</span></div>
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">💪 <span>11</span></div>
+            <div data-postid="2" style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-bg);border:0.5px solid #C4D5F8;border-radius:20px;padding:4px 10px;font-size:12px;color:var(--accent);cursor:pointer;" onclick="toggleReaccion(this,0)">+ Reaccionar</div>
+          </div>
+          <div style="display:flex;gap:16px;">
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-message" style="font-size:14px;"></i><span style="cursor:pointer;" onclick="abrirComentarios(1,'8 comentarios')">8 comentarios</span></div>
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-share" style="font-size:14px;"></i>Compartir</div>
+          </div>
+        </div>
+
+        <!-- POST 3 — Logro automático de Claudia -->
+        <div style="padding:16px 0;border-bottom:0.5px solid var(--border-light);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--purple);flex-shrink:0;">CB</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">Claudia Benítez</div>
+              <div style="font-size:10px;color:var(--text-3);">ayer</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">14 semanas de constancia. −8 kg. No lo creo todavía. Gracias Paula por el acompañamiento. Esto es lo que necesitaba.</div>
+          <!-- Logro -->
+          <div style="background:linear-gradient(135deg,#EAF3DE,#F4FBEC);border:0.5px solid #C0DD97;border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-award" style="font-size:18px;color:#fff;"></i></div>
+            <div>
+              <div style="font-size:10px;color:var(--green);font-weight:500;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Objetivo cumplido</div>
+              <div style="font-size:14px;font-weight:500;color:var(--text-1);">−8 kg · 14 semanas</div>
+              <div style="font-size:11px;color:var(--text-3);">Con Paula Lemos · Coach</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">❤️ <span>67</span></div>
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">🙌 <span>34</span></div>
+            <div data-postid="3" style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-bg);border:0.5px solid #C4D5F8;border-radius:20px;padding:4px 10px;font-size:12px;color:var(--accent);cursor:pointer;" onclick="toggleReaccion(this,0)">+ Reaccionar</div>
+          </div>
+          <div style="display:flex;gap:16px;">
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-message" style="font-size:14px;"></i><span style="cursor:pointer;" onclick="abrirComentarios(1,'22 comentarios')">22 comentarios</span></div>
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-share" style="font-size:14px;"></i>Compartir</div>
+          </div>
+        </div>
+
+        <!-- POST 4 — Evento generado por la org -->
+        <div style="padding:16px 0;border-bottom:0.5px solid var(--border-light);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--text-1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;flex-shrink:0;">CF</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">CrossFit Norte</div>
+              <div style="font-size:10px;color:var(--text-3);">Organización · hace 5h</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">¡Confirmado! El 15 de junio tenemos nuestra competencia interna anual. Ya son 40 inscriptos. Los que faltan, ¡apúrense!</div>
+          <div style="background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <i class="ti ti-calendar-event" style="font-size:20px;color:var(--accent);"></i>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text-1);">Competencia interna</div>
+                <div style="font-size:11px;color:var(--text-3);">15 de junio · 40 inscriptos</div>
+              </div>
+            </div>
+            <div style="font-size:12px;font-weight:500;color:var(--accent);">Ir →</div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">🔥 <span>55</span></div>
+            <div data-postid="4" style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-bg);border:0.5px solid #C4D5F8;border-radius:20px;padding:4px 10px;font-size:12px;color:var(--accent);cursor:pointer;" onclick="toggleReaccion(this,0)">+ Reaccionar</div>
+          </div>
+          <div style="display:flex;gap:16px;">
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-message" style="font-size:14px;"></i><span style="cursor:pointer;" onclick="abrirComentarios(1,'19 comentarios')">19 comentarios</span></div>
+          </div>
+        </div>
+
+        <!-- POST 5 — Franco: hito 100 sesiones -->
+        <div style="padding:16px 0;border-bottom:0.5px solid var(--border-light);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--red-bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--red);flex-shrink:0;">FO</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">Franco Olmedo</div>
+              <div style="font-size:10px;color:var(--text-3);">hace 8h</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">100 sesiones. No sé cuándo pasó pero pasó. Un año y poco de constancia. Gracias a todos los que me bancaron.</div>
+          <div style="background:linear-gradient(135deg,var(--purple-bg),#F4F3FF);border:0.5px solid #C9C5F7;border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-star" style="font-size:18px;color:#fff;"></i></div>
+            <div>
+              <div style="font-size:10px;color:var(--purple);font-weight:500;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Hito desbloqueado</div>
+              <div style="font-size:14px;font-weight:500;color:var(--text-1);">100 sesiones completadas</div>
+              <div style="font-size:11px;color:var(--text-3);">Miembro desde marzo 2024</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text-2);">🎉 <span>89</span></div>
+            <div data-postid="5" style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-bg);border:0.5px solid #C4D5F8;border-radius:20px;padding:4px 10px;font-size:12px;color:var(--accent);cursor:pointer;" onclick="toggleReaccion(this,0)">+ Reaccionar</div>
+          </div>
+          <div style="display:flex;gap:16px;">
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-message" style="font-size:14px;"></i><span style="cursor:pointer;" onclick="abrirComentarios(1,'31 comentarios')">31 comentarios</span></div>
+            <div style="font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;"><i class="ti ti-share" style="font-size:14px;"></i>Compartir</div>
+          </div>
+        </div>
+
+      </div><!-- end feed posts -->
+
+      <div style="padding:16px;text-align:center;">
+        <div style="font-size:12px;color:var(--text-3);">Estás al día con el feed de CrossFit Norte</div>
+      </div>
+
+      <div class="spacer"></div>
+    </div>
+
+
+    <!-- ══════════════════════════════
+         SCREEN: ENTRENAMIENTO
+    ══════════════════════════════ -->
+    <!-- ══════════════════════════════
+         SCREEN: ENTRENAMIENTO
+    ══════════════════════════════ -->
+    <div class="screen" id="screen-entrenamiento">
+      <div class="spacer-sm"></div>
+
+      <!-- Tabs: Mis rutinas / Crear rutina -->
+      <div style="display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:12px;margin-bottom:16px;">
+        <div class="train-tab active" id="ttab-asignadas" onclick="trainTab('asignadas')">Rutinas asignadas</div>
+        <div class="train-tab" id="ttab-propias" onclick="trainTab('propias')">Mis rutinas</div>
+        <div class="train-tab" id="ttab-crear" onclick="trainTab('crear')">+ Crear</div>
+      </div>
+
+      <!-- ── TAB: RUTINAS ASIGNADAS ── -->
+      <div id="tp-asignadas">
+
+        <!-- Rutinas asignadas por el coach -->
+        <div class="sec-header">
+          <div class="sec-title">Rutinas asignadas</div>
+        </div>
+
+        <div class="rutina-card" onclick="openRutina('r1')">
+          <div class="rutina-header">
+            <div class="rutina-icon" style="background:var(--accent-bg);color:var(--accent);"><i class="ti ti-barbell"></i></div>
+            <div class="rutina-info">
+              <div class="rutina-name">Ciclo fuerza — tren superior</div>
+              <div class="rutina-meta">Martín Gómez · 4 bloques · 12 ejercicios</div>
+            </div>
+            <i class="ti ti-chevron-right" style="font-size:16px;color:var(--text-3);"></i>
+          </div>
+          <div class="rutina-tags">
+            <span class="rtag rtag-blue">Fuerza</span>
+            <span class="rtag rtag-green">Semana 1/6</span>
+            <span class="rtag rtag-default">60 min</span>
+          </div>
+        </div>
+
+        <div class="rutina-card" onclick="openRutina('r2')">
+          <div class="rutina-header">
+            <div class="rutina-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-run"></i></div>
+            <div class="rutina-info">
+              <div class="rutina-name">Cardio HIIT — nivel intermedio</div>
+              <div class="rutina-meta">Martín Gómez · 3 bloques · 8 ejercicios</div>
+            </div>
+            <i class="ti ti-chevron-right" style="font-size:16px;color:var(--text-3);"></i>
+          </div>
+          <div class="rutina-tags">
+            <span class="rtag rtag-green">Cardio</span>
+            <span class="rtag rtag-default">40 min</span>
+          </div>
+        </div>
+
+        <div class="rutina-card" onclick="openRutina('r3')">
+          <div class="rutina-header">
+            <div class="rutina-icon" style="background:var(--purple-bg);color:var(--purple);"><i class="ti ti-yoga"></i></div>
+            <div class="rutina-info">
+              <div class="rutina-name">Movilidad y activación</div>
+              <div class="rutina-meta">Martín Gómez · 2 bloques · 6 ejercicios</div>
+            </div>
+            <i class="ti ti-chevron-right" style="font-size:16px;color:var(--text-3);"></i>
+          </div>
+          <div class="rutina-tags">
+            <span class="rtag rtag-purple">Movilidad</span>
+            <span class="rtag rtag-default">20 min</span>
+          </div>
+        </div>
+
+        <!-- Próximas sesiones -->
+        <div class="sec-header" style="margin-top:4px;">
+          <div class="sec-title">Próximas sesiones</div>
+          <div class="sec-action" onclick="abrirPanelAgendar()">+ Agendar</div>
+        </div>
+        <div id="proximas-sesiones-list"></div>
+
+      </div><!-- end tp-asignadas -->
+
+
+      <!-- ── TAB: MIS RUTINAS ── -->
+      <div id="tp-propias" style="display:none;">
+        <div id="propias-list">
+          <!-- empty state if 0 -->
+          <div id="propias-empty" style="display:none;text-align:center;padding:48px 24px;">
+            <div style="width:56px;height:56px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;"><i class="ti ti-barbell" style="font-size:24px;color:var(--text-3);"></i></div>
+            <div style="font-size:15px;font-weight:500;color:var(--text-1);margin-bottom:6px;">Todavía no creaste rutinas</div>
+            <div style="font-size:13px;color:var(--text-3);margin-bottom:20px;">Armá tus propias rutinas con bloques, ejercicios, series y reps.</div>
+            <div class="btn-primary" onclick="trainTab('crear')">Crear mi primera rutina</div>
+          </div>
+
+          <!-- Rutina propia ejemplo -->
+          <div id="propias-cards">
+            <div class="sec-header">
+              <div class="sec-title">Mis rutinas</div>
+              <div class="sec-action" onclick="trainTab('crear')">+ Nueva</div>
+            </div>
+            <div class="rutina-card" id="myrutina-1" onclick="openMyRutina(1)">
+              <div class="rutina-header">
+                <div class="rutina-icon" style="background:var(--amber-bg);color:var(--amber);"><i class="ti ti-dumbbell"></i></div>
+                <div class="rutina-info">
+                  <div class="rutina-name">Mi rutina de empuje</div>
+                  <div class="rutina-meta">2 bloques · 6 ejercicios · creada por vos</div>
+                </div>
+                <i class="ti ti-chevron-right" style="font-size:16px;color:var(--text-3);"></i>
+              </div>
+              <div class="rutina-tags">
+                <span class="rtag rtag-amber">Propia</span>
+                <span class="rtag rtag-default">45 min est.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end tp-propias -->
+
+
+      <!-- ── TAB: CREAR RUTINA ── -->
+      <div id="tp-crear" style="display:none;">
+
+        <div style="font-size:17px;font-weight:500;letter-spacing:-0.01em;color:var(--text-1);margin-bottom:4px;">Nueva rutina</div>
+        <div style="font-size:13px;color:var(--text-3);margin-bottom:18px;">Organizá tus ejercicios en bloques</div>
+
+        <!-- Nombre de la rutina -->
+        <div class="create-field">
+          <label class="create-label">Nombre de la rutina</label>
+          <input class="create-input" type="text" id="cr-nombre" placeholder="Ej: Empuje · lunes" maxlength="40"/>
+        </div>
+
+        <!-- Bloques de ejercicios -->
+        <div id="cr-bloques"></div>
+
+        <!-- Agregar bloque -->
+        <div class="add-block-btn" onclick="addBloque()">
+          <i class="ti ti-plus"></i> Agregar bloque
+        </div>
+
+        <!-- Notas opcionales -->
+        <div class="create-field" style="margin-top:4px;">
+          <label class="create-label">Notas (opcional)</label>
+          <textarea class="create-input" id="cr-notas" placeholder="Ej: Descanso 90 seg entre bloques. Calentar 5 min antes." rows="3" style="resize:none;line-height:1.5;"></textarea>
+        </div>
+
+        <!-- Guardar -->
+        <div class="btn-primary" style="margin-top:8px;" onclick="guardarRutina()">Guardar rutina</div>
+        <div class="btn-secondary" onclick="trainTab('propias')">Cancelar</div>
+
+      </div><!-- end tp-crear -->
+
+      <div class="spacer"></div>
+    </div>
+    <!-- end screen-entrenamiento -->
+
+
+    <!-- ══ PANEL: DETALLE RUTINA COACH ══ -->
+    <div class="detail-panel" id="panel-rutina">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div>
+          <div class="dp-eyebrow" id="dr-coach"></div>
+          <div class="dp-title" id="dr-nombre"></div>
+        </div>
+        <div class="dp-close" onclick="closePanel('panel-rutina')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body" id="dr-body"></div>
+    </div>
+    <div class="panel-overlay" id="ov-rutina" onclick="closePanel('panel-rutina')"></div>
+
+    <!-- ══ PANEL: MI RUTINA ══ -->
+    <div class="detail-panel" id="panel-myrutina">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div>
+          <div class="dp-eyebrow">Mi rutina</div>
+          <div class="dp-title" id="mr-nombre"></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div style="font-size:12px;color:var(--accent);cursor:pointer;" onclick="editMyRutina()">Editar</div>
+          <div style="font-size:12px;color:var(--red);cursor:pointer;" id="mr-del-rutina" onclick="eliminarMyRutina()">Eliminar</div>
+          <div class="dp-close" onclick="closePanel('panel-myrutina')"><i class="ti ti-x"></i></div>
+        </div>
+      </div>
+      <div class="dp-body" id="mr-body"></div>
+    </div>
+    <div class="panel-overlay" id="ov-myrutina" onclick="closePanel('panel-myrutina')"></div>
+
+
+
+    <!-- ══════════════════════════════
+         SCREEN: PROGRESO
+    ══════════════════════════════ -->
+    <div class="screen" id="screen-progreso">
+
+      <div class="spacer-sm"></div>
+
+      <!-- Hero evolución física -->
+      <div class="hero-card">
+        <div class="hero-eyebrow">Evolución física</div>
+        <div class="hero-title">−4 kg desde el inicio</div>
+        <div class="hero-sub">Enero → Junio 2025 · 6 meses</div>
+        <div class="hero-right">
+          <div class="hero-big">82<span style="font-size:18px;">kg</span></div>
+          <div class="hero-big-label">peso actual</div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>Inicio: 86 kg</span><strong>Meta: 78 kg</strong></div>
+          <div class="prog-track"><div class="prog-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+
+      <!-- ── OBJETIVOS ── -->
+      <div class="sec-header">
+        <div class="sec-title">Objetivos activos</div>
+        <div class="sec-action" onclick="openPanel('panel-obj-new','ov-obj-new')">+ Nuevo</div>
+      </div>
+      <div id="objetivos-list"></div>
+
+      <!-- ── MARCAS PERSONALES ── -->
+      <div class="sec-header" style="margin-top:4px;">
+        <div class="sec-title">Marcas personales</div>
+        <div class="sec-action" onclick="openPRPanel(null)">+ Nueva</div>
+      </div>
+      <div id="prs-list"></div>
+
+      <!-- Evolución mensual -->
+      <div class="sec-header" style="margin-top:4px;">
+        <div class="sec-title">Sesiones por mes</div>
+      </div>
+      <div class="card">
+        <div class="chart-bars" style="height:70px;margin-bottom:4px;">
+          <div class="chart-bar-wrap"><div class="chart-bar filled" style="height:38px;"></div><div class="chart-month">Ene</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar filled" style="height:42px;"></div><div class="chart-month">Feb</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar filled" style="height:35px;"></div><div class="chart-month">Mar</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar filled" style="height:48px;"></div><div class="chart-month">Abr</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar filled" style="height:52px;"></div><div class="chart-month">May</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar current" style="height:60px;"></div><div class="chart-month">Jun</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border-light);">
+          <div style="font-size:11px;color:var(--text-3);">Total 2025</div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-1);">64 sesiones</div>
+        </div>
+      </div>
+
+      <!-- Logros -->
+      <div class="sec-header" style="margin-top:4px;">
+        <div class="sec-title">Logros obtenidos</div>
+      </div>
+      <div class="card">
+        <div class="logro-row"><div class="logro-icon"><i class="ti ti-trophy" style="font-size:16px;color:var(--amber);"></i></div><div><div class="logro-name">PR — sentadilla 110 kg</div><div class="logro-date">30 mayo 2025</div></div></div>
+        <div class="logro-row"><div class="logro-icon"><i class="ti ti-star" style="font-size:16px;color:var(--amber);"></i></div><div><div class="logro-name">50 sesiones completadas</div><div class="logro-date">22 mayo 2025</div></div></div>
+        <div class="logro-row"><div class="logro-icon"><i class="ti ti-flame" style="font-size:16px;color:var(--amber);"></i></div><div><div class="logro-name">Primera racha de 7 días</div><div class="logro-date">18 mayo 2025</div></div></div>
+        <div class="logro-row"><div class="logro-icon"><i class="ti ti-award" style="font-size:16px;color:var(--amber);"></i></div><div><div class="logro-name">Primer objetivo cumplido</div><div class="logro-date">10 abril 2025</div></div></div>
+      </div>
+
+      <div class="spacer"></div>
+    </div>
+
+    <!-- ══ PANEL: DETALLE OBJETIVO ══ -->
+    <div class="detail-panel" id="panel-obj-detail">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Objetivo</div><div class="dp-title" id="obj-detail-title"></div></div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div style="font-size:12px;color:var(--red);cursor:pointer;" id="obj-detail-del">Eliminar</div>
+          <div class="dp-close" onclick="closePanel('panel-obj-detail')"><i class="ti ti-x"></i></div>
+        </div>
+      </div>
+      <div class="dp-body" id="obj-detail-body"></div>
+    </div>
+    <div class="panel-overlay" id="ov-obj-detail" onclick="closePanel('panel-obj-detail')"></div>
+
+    <!-- ══ PANEL: NUEVO / EDITAR OBJETIVO ══ -->
+    <div class="detail-panel" id="panel-obj-new">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow" id="obj-form-ey">Nuevo objetivo</div><div class="dp-title" id="obj-form-title">¿Qué querés lograr?</div></div>
+        <div class="dp-close" onclick="closePanel('panel-obj-new')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <input type="hidden" id="obj-edit-id" value=""/>
+        <div class="create-field">
+          <label class="create-label">Nombre del objetivo</label>
+          <input class="create-input" id="obj-nombre" placeholder="Ej: Press banca 100 kg, Bajar 5 kg…"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div class="create-field" style="margin-bottom:0;">
+            <label class="create-label">Valor actual</label>
+            <input class="create-input" id="obj-actual" placeholder="Ej: 88" type="number" min="0"/>
+          </div>
+          <div class="create-field" style="margin-bottom:0;">
+            <label class="create-label">Valor meta</label>
+            <input class="create-input" id="obj-meta" placeholder="Ej: 100" type="number" min="0"/>
+          </div>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Unidad</label>
+          <input class="create-input" id="obj-unidad" placeholder="Ej: kg, min, sesiones…"/>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Categoría</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="obj-cats">
+            <div class="cat-opt active" data-val="fuerza" onclick="selCat(this)"><i class="ti ti-barbell"></i> Fuerza</div>
+            <div class="cat-opt" data-val="cardio" onclick="selCat(this)"><i class="ti ti-run"></i> Cardio</div>
+            <div class="cat-opt" data-val="peso" onclick="selCat(this)"><i class="ti ti-scale"></i> Peso corporal</div>
+            <div class="cat-opt" data-val="habito" onclick="selCat(this)"><i class="ti ti-calendar-check"></i> Hábito</div>
+          </div>
+        </div>
+        <div class="btn-primary" onclick="guardarObjetivo()">Guardar objetivo</div>
+        <div class="btn-secondary" onclick="closePanel('panel-obj-new')">Cancelar</div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-obj-new" onclick="closePanel('panel-obj-new')"></div>
+
+    <!-- ══ PANEL: ACTUALIZAR PROGRESO ══ -->
+    <div class="detail-panel" id="panel-obj-update">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Actualizar progreso</div><div class="dp-title" id="upd-title"></div></div>
+        <div class="dp-close" onclick="closePanel('panel-obj-update')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <input type="hidden" id="upd-id"/>
+        <div style="background:var(--bg);border-radius:var(--radius-md);padding:14px;margin-bottom:16px;">
+          <div style="font-size:11px;color:var(--text-3);margin-bottom:4px;">Progreso actual</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="occ-bar-wrap" style="flex:1;"><div class="occ-bar-fill" id="upd-bar" style="width:0%"></div></div>
+            <div style="font-size:13px;font-weight:500;color:var(--text-1);" id="upd-pct-label">0%</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;">
+            <div style="font-size:11px;color:var(--text-3);">Actual: <strong id="upd-actual-label"></strong></div>
+            <div style="font-size:11px;color:var(--text-3);">Meta: <strong id="upd-meta-label"></strong></div>
+          </div>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Nuevo valor actual</label>
+          <input class="create-input" id="upd-nuevo" type="number" min="0" placeholder="Ingresá tu valor actual"/>
+        </div>
+        <div class="btn-primary" onclick="confirmarUpdate()">Actualizar</div>
+        <div class="btn-secondary" onclick="closePanel('panel-obj-update')">Cancelar</div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-obj-update" onclick="closePanel('panel-obj-update')"></div>
+
+    <!-- ══ PANEL: NUEVA / EDITAR PR ══ -->
+    <div class="detail-panel" id="panel-pr">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow" id="pr-form-ey">Nueva marca personal</div><div class="dp-title" id="pr-form-title">¿Cuál es tu PR?</div></div>
+        <div class="dp-close" onclick="closePanel('panel-pr')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <input type="hidden" id="pr-edit-id" value=""/>
+        <div class="create-field">
+          <label class="create-label">Ejercicio</label>
+          <input class="create-input" id="pr-ejercicio" placeholder="Ej: Sentadilla, Press banca, Peso muerto…"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div class="create-field" style="margin-bottom:0;">
+            <label class="create-label">Marca (peso / tiempo)</label>
+            <input class="create-input" id="pr-valor" placeholder="Ej: 110" type="number" min="0" step="0.5"/>
+          </div>
+          <div class="create-field" style="margin-bottom:0;">
+            <label class="create-label">Unidad</label>
+            <input class="create-input" id="pr-unidad" placeholder="kg / seg / min"/>
+          </div>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Marca anterior (opcional)</label>
+          <input class="create-input" id="pr-anterior" placeholder="Ej: 100" type="number" min="0" step="0.5"/>
+        </div>
+        <div class="btn-primary" onclick="guardarPR()">Guardar marca</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="btn-secondary" style="flex:1;margin-right:8px;" onclick="closePanel('panel-pr')">Cancelar</div>
+          <div id="pr-del-btn" style="display:none;font-size:12px;color:var(--red);cursor:pointer;padding:12px 0;" onclick="eliminarPR()">Eliminar</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-pr" onclick="closePanel('panel-pr')"></div>
+
+    <!-- ══ PANEL: SESIÓN COMPLETA ══ -->
+    <div class="detail-panel" id="panel-session">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Sesión de hoy</div><div class="dp-title" id="session-panel-title"></div></div>
+        <div class="dp-close" onclick="closePanel('panel-session')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body" id="session-panel-body"></div>
+    </div>
+    <div class="panel-overlay" id="ov-session" onclick="closePanel('panel-session')"></div>
+
+    <!-- ══ PANEL: RESERVAR ══ -->
+    <!-- ══ PANEL: AGENDAR SESIÓN ══ -->
+    <div class="detail-panel" id="panel-agendar">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div>
+          <div class="dp-eyebrow" id="ag-eyebrow">Nueva sesión</div>
+          <div class="dp-title" id="ag-title">¿Qué vas a entrenar?</div>
+        </div>
+        <div class="dp-close" onclick="closePanel('panel-agendar')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+
+        <!-- PASO 1: elegir rutina -->
+        <div id="ag-paso1">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:14px;">Elegí una de tus rutinas asignadas</div>
+          <div id="ag-rutinas-list"></div>
+        </div>
+
+        <!-- PASO 2: elegir fecha y hora -->
+        <div id="ag-paso2" style="display:none;">
+          <div style="background:var(--bg);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+            <div class="rutina-icon" id="ag-sel-icon" style="width:36px;height:36px;background:var(--accent-bg);color:var(--accent);"><i class="ti ti-barbell"></i></div>
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);" id="ag-sel-nombre">—</div>
+              <div style="font-size:11px;color:var(--text-3);" id="ag-sel-meta">—</div>
+            </div>
+            <div style="margin-left:auto;font-size:11px;color:var(--accent);cursor:pointer;" onclick="agVolver()">Cambiar</div>
+          </div>
+
+          <div class="create-field">
+            <label class="create-label">Fecha</label>
+            <input class="create-input" type="date" id="ag-fecha"/>
+          </div>
+
+          <div class="create-field">
+            <label class="create-label">Hora</label>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="ag-horas">
+              <div class="ag-hora-btn" onclick="selHora(this,'07:00')">07:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'08:00')">08:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'09:00')">09:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'10:00')">10:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'12:00')">12:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'16:00')">16:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'17:00')">17:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'18:00')">18:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'19:00')">19:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'20:00')">20:00</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'20:30')">20:30</div>
+              <div class="ag-hora-btn" onclick="selHora(this,'21:00')">21:00</div>
+            </div>
+          </div>
+
+          <div class="create-field">
+            <label class="create-label">Notas opcionales</label>
+            <input class="create-input" id="ag-notas" placeholder="Ej: Con Martín en Sala A"/>
+          </div>
+
+          <div class="btn-primary" onclick="confirmarAgenda()">Agendar sesión</div>
+          <div class="btn-secondary" onclick="agVolver()">Cancelar</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-agendar" onclick="closePanel('panel-agendar')"></div>
+
+    <!-- ══ PANEL: HISTORIAL ══ -->
+    <div class="detail-panel" id="panel-historial">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Entrenamiento</div><div class="dp-title">Historial completo</div></div>
+        <div class="dp-close" onclick="closePanel('panel-historial')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div class="card">
+          <div style="font-size:11px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Junio 2025</div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Fuerza tren superior</div><div class="row-sub">Lunes 2 jun · 60 min</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Fuerza tren inferior</div><div class="row-sub">Viernes 30 mayo · 55 min</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">HIIT cardio</div><div class="row-sub">Miércoles 28 mayo · 40 min</div></div></div>
+          <div style="font-size:11px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 10px;">Mayo 2025</div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Fuerza tren superior</div><div class="row-sub">Lunes 26 mayo · 60 min</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">WOD grupal</div><div class="row-sub">Viernes 23 mayo · 45 min</div></div></div>
+        </div>
+        <div style="text-align:center;padding:16px 0;font-size:12px;color:var(--text-3);">64 sesiones totales</div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-historial" onclick="closePanel('panel-historial')"></div>
+
+    <!-- ══ PANEL: NOTIFICACIONES ══ -->
+    <div class="detail-panel" id="panel-notif">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Notificaciones</div><div class="dp-title">Novedades</div></div>
+        <div class="dp-close" onclick="closePanel('panel-notif')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div class="card">
+          <div class="row-item"><div class="row-icon" style="background:var(--accent-bg);color:var(--accent);"><i class="ti ti-barbell"></i></div><div><div class="row-name">Sesión asignada</div><div class="row-sub">Martín asignó tu sesión de mañana · hace 1h</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--amber-bg);color:var(--amber);"><i class="ti ti-trophy"></i></div><div><div class="row-name">¡PR registrado!</div><div class="row-sub">Coach actualizó tu sentadilla · hace 2h</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-calendar"></i></div><div><div class="row-name">Recordatorio</div><div class="row-sub">Mañana tenés WOD a las 10:00 · hace 3h</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--purple-bg);color:var(--purple);"><i class="ti ti-star"></i></div><div><div class="row-name">50 sesiones completadas!</div><div class="row-sub">Nuevo logro desbloqueado · 22 mayo</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-notif" onclick="closePanel('panel-notif')"></div>
+
+    <!-- ══ PANEL: COMENTARIOS ══ -->
+    <div class="detail-panel" id="panel-comentarios">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-title" id="coment-post-title">Comentarios</div></div>
+        <div class="dp-close" onclick="closePanel('panel-comentarios')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div id="coment-list"></div>
+        <div style="display:flex;gap:10px;align-items:center;padding-top:14px;border-top:.5px solid var(--border-light);margin-top:8px;">
+          <div style="width:30px;height:30px;border-radius:50%;background:#EEF2FF;color:#185FA5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;">LR</div>
+          <input id="coment-input" class="create-input" style="flex:1;margin-bottom:0;" placeholder="Escribí un comentario..." onkeydown="if(event.key==='Enter')enviarComentario()"/>
+          <div onclick="enviarComentario()" style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><i class="ti ti-send" style="font-size:15px;color:#fff;"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-comentarios" onclick="closePanel('panel-comentarios')"></div>
+
+
+
+    <!-- ══════════════════════════════
+         SCREEN: PLUS
+    ══════════════════════════════ -->
+    <div class="screen" id="screen-comunidad">
+
+      <!-- Mensaje al coach -->
+      <div style="padding:14px 16px 0;">
+        <div onclick="abrirMensajeCoach()" style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s;" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;flex-shrink:0;">MG</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:500;color:var(--text-1);">Martín Gómez</div>
+            <div style="font-size:11px;color:var(--text-3);">Escribile un mensaje a tu coach</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;background:var(--accent-bg);border-radius:20px;padding:6px 12px;">
+            <i class="ti ti-message" style="font-size:14px;color:var(--accent);"></i>
+            <span style="font-size:12px;font-weight:500;color:var(--accent);">Mensaje</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Plus -->
+      <div style="padding:18px 20px 6px;">
+        <div style="font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;">CrossFit Norte</div>
+        <div style="font-size:20px;font-weight:500;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:3px;">Plus</div>
+        <div style="font-size:12px;color:var(--text-3);line-height:1.5;">Servicios y módulos disponibles en tu organización.</div>
+      </div>
+
+      <div class="spacer-sm"></div>
+
+      <!-- Módulos activos — grid -->
+      <div style="padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+
+        <!-- Nutrición -->
+        <div onclick="plusNav('nutricion')" style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:16px;cursor:pointer;" id="plus-nutricion">
+          <div style="width:40px;height:40px;border-radius:12px;background:#EAF3DE;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="ti ti-salad" style="font-size:20px;color:#3B6D11;"></i>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-1);margin-bottom:2px;">Nutrición</div>
+          <div style="font-size:11px;color:var(--text-3);">Valentina Nieto</div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:5px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#3B6D11;"></div>
+            <div style="font-size:10px;color:#3B6D11;font-weight:500;">Disponible</div>
+          </div>
+        </div>
+
+        <!-- Kinesiología -->
+        <div onclick="plusNav('kinesiologia')" style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:16px;cursor:pointer;" id="plus-kinesiologia">
+          <div style="width:40px;height:40px;border-radius:12px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="ti ti-heart-rate-monitor" style="font-size:20px;color:#4F7FFF;"></i>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-1);margin-bottom:2px;">Kinesiología</div>
+          <div style="font-size:11px;color:var(--text-3);">Diego Ferreiro</div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:5px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#4F7FFF;"></div>
+            <div style="font-size:10px;color:#4F7FFF;font-weight:500;">Disponible</div>
+          </div>
+        </div>
+
+        <!-- Calendario -->
+        <div onclick="plusNav('calendario')" style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:16px;cursor:pointer;" id="plus-calendario">
+          <div style="width:40px;height:40px;border-radius:12px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="ti ti-calendar" style="font-size:20px;color:#534AB7;"></i>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-1);margin-bottom:2px;">Calendario</div>
+          <div style="font-size:11px;color:var(--text-3);">Clases y eventos</div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:5px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#534AB7;"></div>
+            <div style="font-size:10px;color:#534AB7;font-weight:500;">Activo</div>
+          </div>
+        </div>
+
+        <!-- Módulo no activado -->
+        <div style="background:var(--bg);border:0.5px dashed var(--border);border-radius:var(--radius-lg);padding:16px;opacity:0.6;">
+          <div style="width:40px;height:40px;border-radius:12px;background:var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="ti ti-lock" style="font-size:20px;color:var(--text-3);"></i>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text-3);margin-bottom:2px;">Psicología</div>
+          <div style="font-size:11px;color:var(--text-3);">No disponible</div>
+          <div style="margin-top:10px;">
+            <div style="font-size:10px;color:var(--text-3);">No activado</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Panel detalle — se muestra al tocar un módulo -->
+      <div id="plus-detail" style="display:none;margin:0 16px 12px;">
+
+        <!-- Nutrición detail -->
+        <div id="plus-detail-nutricion" style="display:none;">
+          <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+            <div style="background:#EAF3DE;padding:16px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#3B6D11;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;">VN</div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#1A3A08;">Valentina Nieto</div>
+                  <div style="font-size:11px;color:#5A8C25;">Nutricionista · CrossFit Norte</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:#3B6D11;font-weight:500;cursor:pointer;" onclick="enviarMensajeProf('Valentina Nieto')">Mensaje →</div>
+            </div>
+            <div style="padding:14px 16px;">
+              <div style="font-size:12px;font-weight:500;color:var(--text-1);margin-bottom:10px;">Mis consultas</div>
+              <div class="row-item">
+                <div class="row-icon" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-check"></i></div>
+                <div><div class="row-name">Consulta inicial</div><div class="row-sub">15 marzo · Plan de alimentación</div></div>
+                <span class="badge badge-green">Completada</span>
+              </div>
+              <div class="row-item">
+                <div class="row-icon" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-check"></i></div>
+                <div><div class="row-name">Seguimiento mensual</div><div class="row-sub">20 abril · Ajuste de plan</div></div>
+                <span class="badge badge-green">Completada</span>
+              </div>
+              <div class="row-item">
+                <div class="row-icon" style="background:var(--accent-bg);color:var(--accent);"><i class="ti ti-calendar"></i></div>
+                <div><div class="row-name">Seguimiento junio</div><div class="row-sub">10 de junio · 11:00</div></div>
+                <span class="badge badge-blue">Próxima</span>
+              </div>
+              <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border-light);">
+                <div style="background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:var(--radius-md);padding:10px 12px;">
+                  <div style="font-size:10px;color:#5A8C25;font-weight:500;margin-bottom:3px;">Plan activo</div>
+                  <div style="font-size:12px;color:#1A3A08;line-height:1.5;">Déficit moderado · 1800 kcal · Alta proteína. Revisión cada 4 semanas.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kinesiología detail -->
+        <div id="plus-detail-kinesiologia" style="display:none;">
+          <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+            <div style="background:var(--accent-bg);padding:16px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;">DF</div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#0C447C;">Diego Ferreiro</div>
+                  <div style="font-size:11px;color:var(--accent);">Kinesiólogo · CrossFit Norte</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--accent);font-weight:500;cursor:pointer;" onclick="enviarMensajeProf('Diego Ferreiro')">Mensaje →</div>
+            </div>
+            <div style="padding:14px 16px;">
+              <div style="font-size:12px;font-weight:500;color:var(--text-1);margin-bottom:10px;">Estado actual</div>
+              <div style="background:var(--green-bg);border:0.5px solid #C0DD97;border-radius:var(--radius-md);padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+                <i class="ti ti-check" style="font-size:15px;color:var(--green);flex-shrink:0;"></i>
+                <div>
+                  <div style="font-size:11px;font-weight:500;color:var(--green);">Sin lesiones activas</div>
+                  <div style="font-size:10px;color:#5A8C25;">Seguimiento preventivo en curso</div>
+                </div>
+              </div>
+              <div class="row-item">
+                <div class="row-icon" style="background:var(--accent-bg);color:var(--accent);"><i class="ti ti-calendar"></i></div>
+                <div><div class="row-name">Evaluación postural</div><div class="row-sub">22 de junio · 10:30</div></div>
+                <span class="badge badge-blue">Programada</span>
+              </div>
+              <div class="row-item">
+                <div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div>
+                <div><div class="row-name">Evaluación inicial</div><div class="row-sub">10 febrero · Sin observaciones</div></div>
+                <span class="badge badge-green">Completada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendario detail -->
+        <div id="plus-detail-calendario" style="display:none;">
+          <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;">
+            <div style="font-size:12px;font-weight:500;color:var(--text-1);margin-bottom:12px;">Próximas clases — CrossFit Norte</div>
+            <div class="row-item">
+              <div style="font-size:10px;font-weight:500;color:var(--text-3);min-width:38px;">Hoy</div>
+              <div><div class="row-name">WOD — 10:00</div><div class="row-sub">Martín · Sala A · 18/20</div></div>
+              <span class="badge badge-green">Reservado</span>
+            </div>
+            <div class="row-item">
+              <div style="font-size:10px;font-weight:500;color:var(--text-3);min-width:38px;">Mié</div>
+              <div><div class="row-name">HIIT — 17:00</div><div class="row-sub">Paula · Sala B · 12/15</div></div>
+              <span class="badge badge-blue">Reservado</span>
+            </div>
+            <div class="row-item">
+              <div style="font-size:10px;font-weight:500;color:var(--text-3);min-width:38px;">Vie</div>
+              <div><div class="row-name">Fuerza — 10:00</div><div class="row-sub">Martín · Sala A · 14/20</div></div>
+              <span class="badge badge-blue">Reservado</span>
+            </div>
+            <div class="row-item">
+              <div style="font-size:10px;font-weight:500;color:var(--text-3);min-width:38px;">Lun</div>
+              <div><div class="row-name">WOD — 07:00</div><div class="row-sub">Martín · Sala A · 8/20</div></div>
+              <span class="badge badge-amber">Disponible</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="spacer"></div>
+    </div>
+
+
+
+    <!-- ══════════════════════════════
+         SCREEN: PERFIL
+    ══════════════════════════════ -->
+    <div class="screen" id="screen-perfil">
+
+      <div class="perfil-header">
+        <div style="position:relative;display:inline-block;">
+          <div class="perfil-av" id="perfil-av-display">LR</div>
+          <div onclick="abrirEditarPerfil()" style="position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;background:var(--text-1);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--surface);">
+            <i class="ti ti-pencil" style="font-size:11px;color:#fff;"></i>
+          </div>
+        </div>
+        <div>
+          <div class="perfil-name" id="perfil-nombre-display">Lucas Romero</div>
+          <div class="perfil-since">Miembro desde enero 2025</div>
+          <div class="perfil-org">CrossFit Norte</div>
+        </div>
+      </div>
+
+      <div class="perfil-stats">
+        <div class="perfil-stat">
+          <div class="perfil-stat-val">64</div>
+          <div class="perfil-stat-label">sesiones</div>
+        </div>
+        <div class="perfil-stat">
+          <div class="perfil-stat-val">8</div>
+          <div class="perfil-stat-label">racha días</div>
+        </div>
+        <div class="perfil-stat">
+          <div class="perfil-stat-val" id="perfil-obj-count">3</div>
+          <div class="perfil-stat-label">objetivos</div>
+        </div>
+      </div>
+
+      <!-- Coach asignado -->
+      <div style="padding:14px 20px;border-bottom:0.5px solid var(--border-light);">
+        <div class="perfil-section-title">Mi coach</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;">MG</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--text-1);">Martín Gómez</div>
+            <div style="font-size:11px;color:var(--text-3);">Coach principal · CrossFit Norte</div>
+          </div>
+          <div style="margin-left:auto;cursor:pointer;" onclick="abrirMensajeCoach()">
+            <div style="display:flex;align-items:center;gap:5px;background:var(--accent-bg);border-radius:16px;padding:6px 12px;">
+              <i class="ti ti-message" style="font-size:14px;color:var(--accent);"></i>
+              <span style="font-size:12px;font-weight:500;color:var(--accent);">Mensaje</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Membresía -->
+      <div class="perfil-section">
+        <div class="perfil-section-title">Membresía</div>
+        <div class="perfil-row" onclick="abrirPanelMembresia()" style="cursor:pointer;">
+          <i class="ti ti-credit-card"></i>
+          <div class="perfil-row-label">Plan activo</div>
+          <div class="perfil-row-val">Full Access</div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+        <div class="perfil-row" onclick="abrirPanelMembresia()" style="cursor:pointer;">
+          <i class="ti ti-calendar"></i>
+          <div class="perfil-row-label">Próximo vencimiento</div>
+          <div class="perfil-row-val">30 jun 2025</div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+        <div class="perfil-row" onclick="abrirHistorialPagos()" style="cursor:pointer;">
+          <i class="ti ti-receipt"></i>
+          <div class="perfil-row-label">Historial de pagos</div>
+          <div class="perfil-row-val"></div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+      </div>
+
+      <!-- Configuración -->
+      <div class="perfil-section">
+        <div class="perfil-section-title">Configuración</div>
+        <div class="perfil-row" onclick="abrirEditarPerfil()" style="cursor:pointer;">
+          <i class="ti ti-user"></i>
+          <div class="perfil-row-label">Datos personales</div>
+          <div class="perfil-row-val"></div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+        <div class="perfil-row" onclick="toggleNotificaciones(this)" style="cursor:pointer;">
+          <i class="ti ti-bell"></i>
+          <div class="perfil-row-label">Notificaciones</div>
+          <div class="perfil-row-val" id="notif-estado">Activadas</div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+        <div class="perfil-row" onclick="abrirPrivacidad()" style="cursor:pointer;">
+          <i class="ti ti-shield"></i>
+          <div class="perfil-row-label">Privacidad</div>
+          <div class="perfil-row-val"></div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+        <div class="perfil-row" onclick="toggleApariencia(this)" style="cursor:pointer;">
+          <i class="ti ti-moon" id="apariencia-icon"></i>
+          <div class="perfil-row-label">Apariencia</div>
+          <div class="perfil-row-val" id="apariencia-val">Claro</div>
+          <i class="ti ti-chevron-right perfil-row-chevron"></i>
+        </div>
+      </div>
+
+      <!-- Cerrar sesión -->
+      <div style="padding:16px 20px 8px;">
+        <div onclick="cerrarSesion()" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border:.5px solid var(--red-bg);border-radius:var(--radius-md);cursor:pointer;background:var(--red-bg);">
+          <i class="ti ti-logout" style="font-size:16px;color:var(--red);"></i>
+          <span style="font-size:13px;font-weight:500;color:var(--red);">Cerrar sesión</span>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+    </div>
+
+  </div><!-- end scroll-content -->
+
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-inicio" onclick="goTo('inicio')">
+      <i class="ti ti-home"></i>Inicio
+    </div>
+    <div class="nav-item" id="nav-entrenamiento" onclick="goTo('entrenamiento')">
+      <i class="ti ti-barbell"></i>Entrená
+    </div>
+    <div class="nav-item" id="nav-progreso" onclick="goTo('progreso')">
+      <i class="ti ti-chart-line"></i>Progreso
+    </div>
+    <div class="nav-item" id="nav-comunidad" onclick="goTo('comunidad')">
+      <i class="ti ti-layout-grid"></i>Plus
+    </div>
+    <div class="nav-item" id="nav-perfil" onclick="goTo('perfil')">
+      <i class="ti ti-user-circle"></i>Perfil
+    </div>
+  </nav>
+
+</div><!-- end phone -->
+
+<script>
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  document.getElementById('nav-' + screen).classList.add('active');
+  document.querySelector('.scroll-content').scrollTop = 0;
+  if (screen !== 'comunidad') closePlusDetail();
+}
+
+// ══════════════════════════════════════════
+// PANELS — unified open/close
+// ══════════════════════════════════════════
+// Maps each panel to its overlay
+const PANEL_OV = {
+  'panel-rutina':     'ov-rutina',
+  'panel-myrutina':   'ov-myrutina',
+  'panel-obj-detail': 'ov-obj-detail',
+  'panel-obj-new':    'ov-obj-new',
+  'panel-obj-update': 'ov-obj-update',
+  'panel-pr':         'ov-pr',
+  'panel-toast':      null,
+  'panel-session':    'ov-session',
+  'panel-reserva':    'ov-reserva',
+  'panel-historial':  'ov-historial',
+  'panel-notif':      'ov-notif',
+  'panel-comentarios':'ov-comentarios',
+  'panel-perfil-edit':'ov-perfil-edit',
+  'panel-membresia':  'ov-membresia',
+  'panel-config':     'ov-config',
+};
+
+function openPanel(panelId, ovId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.classList.add('open');
+  const resolvedOv = ovId || PANEL_OV[panelId];
+  if (resolvedOv) {
+    const ov = document.getElementById(resolvedOv);
+    if (ov) { ov.style.display = 'block'; requestAnimationFrame(() => ov.style.opacity = '1'); }
+  }
+}
+
+function closePanel(panelId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.classList.remove('open');
+  const ovId = PANEL_OV[panelId];
+  if (ovId) {
+    const ov = document.getElementById(ovId);
+    if (ov) { ov.style.opacity = '0'; setTimeout(() => { ov.style.display = 'none'; }, 280); }
+  }
+}
+
+function closeAllPanels() {
+  document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.panel-overlay').forEach(o => {
+    o.style.opacity = '0';
+    setTimeout(() => { o.style.display = 'none'; }, 280);
+  });
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+function showToast(msg, type) {
+  // type: 'success' | 'info' | 'error'
+  let toast = document.getElementById('app-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'app-toast';
+    toast.style.cssText = `position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+      background:var(--text-1);color:#fff;padding:10px 18px;border-radius:20px;
+      font-size:13px;font-weight:500;z-index:999;opacity:0;transition:all .25s;white-space:nowrap;
+      max-width:320px;text-align:center;pointer-events:none;`;
+    document.body.appendChild(toast);
+  }
+  const colors = { success:'var(--green)', error:'var(--red)', info:'var(--accent)' };
+  if (type && colors[type]) toast.style.background = colors[type];
+  else toast.style.background = 'var(--text-1)';
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(10px)';
+  }, 2500);
+}
+
+// ══════════════════════════════════════════
+// FEED / INICIO
+// ══════════════════════════════════════════
+// Reacciones
+const reactionCounts = {};
+function toggleReaccion(btn, defaultCount) {
+  const id = btn.dataset.id || btn.closest('[data-postid]')?.dataset.postid;
+  if (!reactionCounts[id]) reactionCounts[id] = { count: defaultCount, reacted: false };
+  const r = reactionCounts[id];
+  r.reacted = !r.reacted;
+  r.count += r.reacted ? 1 : -1;
+  const countEl = btn.querySelector('.react-count');
+  if (countEl) countEl.textContent = r.count;
+  btn.style.background = r.reacted ? 'var(--accent-bg)' : 'var(--bg)';
+  btn.style.borderColor = r.reacted ? '#C4D5F8' : 'var(--border)';
+  btn.style.color = r.reacted ? 'var(--accent)' : 'var(--text-2)';
+  if (r.reacted) showToast('Reaccionaste al post', 'success');
+}
+
+function abrirComentarios(postId, count) {
+  document.getElementById('coment-post-title').textContent = count + ' comentarios';
+  document.getElementById('coment-list').innerHTML = buildComentarios(postId);
+  openPanel('panel-comentarios', 'ov-comentarios');
+}
+
+const COMENTARIOS = {
+  1: [
+    { av:'AM', nombre:'Ana Méndez', texto:'¡Qué buena semana! Así se hace 🔥', hace:'hace 2h' },
+    { av:'FO', nombre:'Franco Olmedo', texto:'Top. La constancia manda.', hace:'hace 3h' },
+  ],
+  2: [
+    { av:'LR', nombre:'Lucas Romero', texto:'Fuerte! A seguir así 💪', hace:'hace 1h' },
+  ],
+  3: [
+    { av:'SV', nombre:'Sofía Vargas', texto:'¡Felicitaciones! Ese PR es una locura 🏆', hace:'hace 30min' },
+    { av:'AM', nombre:'Ana Méndez', texto:'Siempre sabía que ibas a llegar.', hace:'hace 1h' },
+    { av:'MG', nombre:'Martín Gómez', texto:'Semanas de trabajo bien hecho. Lo merecés.', hace:'hace 2h' },
+  ],
+  4: [
+    { av:'LR', nombre:'Lucas Romero', texto:'Ya me anoté! 🙌', hace:'hace 4h' },
+    { av:'FO', nombre:'Franco Olmedo', texto:'Voy con todo.', hace:'hace 5h' },
+  ],
+  5: [
+    { av:'MG', nombre:'Martín Gómez', texto:'100 clases = 100 versiones mejores de vos. Orgulloso.', hace:'hace 7h' },
+    { av:'SV', nombre:'Sofía Vargas', texto:'Sos un ejemplo para todos ❤️', hace:'hace 8h' },
+    { av:'AM', nombre:'Ana Méndez', texto:'Inspirador. La próxima soy yo.', hace:'hace 9h' },
+  ]
+};
+
+function buildComentarios(postId) {
+  const list = COMENTARIOS[postId] || [];
+  const bgColors = { LR:'#EEF2FF', AM:'var(--purple-bg)', SV:'#EAF3DE', FO:'var(--red-bg)', MG:'var(--accent-bg)' };
+  const txColors = { LR:'#185FA5', AM:'var(--purple)', SV:'#27500A', FO:'var(--red)', MG:'var(--accent)' };
+  return list.map(c => `
+    <div style="display:flex;gap:10px;padding:12px 0;border-bottom:.5px solid var(--border-light);">
+      <div style="width:30px;height:30px;border-radius:50%;background:${bgColors[c.av]||'var(--bg)'};
+        color:${txColors[c.av]||'var(--text-2)'};display:flex;align-items:center;justify-content:center;
+        font-size:10px;font-weight:500;flex-shrink:0;">${c.av}</div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+          <div style="font-size:12px;font-weight:500;color:var(--text-1);">${c.nombre}</div>
+          <div style="font-size:10px;color:var(--text-3);">${c.hace}</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-2);line-height:1.4;">${c.texto}</div>
+      </div>
+    </div>`).join('') +
+    `<div style="padding:12px 0;color:var(--text-3);font-size:12px;text-align:center;">
+      ${list.length === 0 ? 'Sé el primero en comentar' : 'No hay más comentarios'}
+    </div>`;
+}
+
+function enviarComentario() {
+  const inp = document.getElementById('coment-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  const list = document.getElementById('coment-list');
+  const nuevo = `<div style="display:flex;gap:10px;padding:12px 0;border-bottom:.5px solid var(--border-light);">
+    <div style="width:30px;height:30px;border-radius:50%;background:#EEF2FF;color:#185FA5;
+      display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;">LR</div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+        <div style="font-size:12px;font-weight:500;color:var(--text-1);">Lucas Romero</div>
+        <div style="font-size:10px;color:var(--text-3);">ahora</div>
+      </div>
+      <div style="font-size:13px;color:var(--text-2);line-height:1.4;">${val}</div>
+    </div>
+  </div>`;
+  list.insertAdjacentHTML('afterbegin', nuevo);
+  inp.value = '';
+  showToast('Comentario publicado', 'success');
+}
+
+function compartir(texto) {
+  showToast('Copiado al portapapeles ✓', 'success');
+}
+
+// Notificaciones
+function abrirNotificaciones() {
+  openPanel('panel-notif', 'ov-notif');
+}
+
+// Desafío activo
+function verDesafio() {
+  showToast('Desafío: 5 WODs esta semana · 2/5 completados', 'info');
+}
+
+// Stories
+function abrirStory(nombre) {
+  showToast('Historia de ' + nombre, 'info');
+}
+
+// ══════════════════════════════════════════
+// ENTRENÁ
+// ══════════════════════════════════════════
+function trainTab(tab) {
+  ['asignadas','propias','crear'].forEach(t => {
+    document.getElementById('tp-' + t).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('ttab-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab === 'propias') renderPropias();
+}
+
+// Ver sesión completa
+function verSesionCompleta() {
+  document.getElementById('session-panel-title').textContent = 'Fuerza — tren superior';
+  document.getElementById('session-panel-body').innerHTML = `
+    <div style="background:var(--bg);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;">
+      <i class="ti ti-clock" style="font-size:18px;color:var(--accent);"></i>
+      <div>
+        <div style="font-size:12px;font-weight:500;color:var(--text-1);">Hoy · 10:00 AM · Sala de pesas</div>
+        <div style="font-size:11px;color:var(--text-3);">60 min estimados · Coach: Martín Gómez</div>
+      </div>
+    </div>
+    ${['Bloque A — Press y Jalones','Bloque B — Tirones','Bloque C — Core'].map((blq, bi) => {
+      const exs = [
+        [['Press de banca','4 × 5 reps','85–90 kg'],['Dominadas con lastre','4 × 6 reps','+10 kg'],['Press militar','3 × 8 reps','50 kg'],['Remo con barra','3 × 10 reps','70 kg']],
+        [['Curl de bíceps','3 × 12 reps','18 kg'],['Extensión tríceps','3 × 12 reps','polea'],['Face pull','3 × 15 reps','cable']],
+        [['Plancha abdominal','3 × 45 seg','—'],['Rueda abdominal','3 × 10 reps','—']]
+      ][bi];
+      return `<div style="margin-bottom:16px;">
+        <div style="font-size:10px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+          ${blq}<div style="flex:1;height:.5px;background:var(--border);"></div>
+        </div>
+        ${exs.map((e,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--border-light);">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--text-3);flex-shrink:0;">${i+1}</div>
+          <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text-1);">${e[0]}</div><div style="font-size:11px;color:var(--text-3);">${e[1]}</div></div>
+          <div style="font-size:11px;color:var(--text-2);">${e[2]}</div>
+        </div>`).join('')}
+      </div>`;
+    }).join('')}
+    <div class="btn-primary" onclick="closePanel('panel-session');showToast('¡Sesión iniciada! 💪','success')">
+      <i class="ti ti-player-play" style="margin-right:6px;"></i>Iniciar sesión
+    </div>`;
+  openPanel('panel-session', 'ov-session');
+}
+
+// Ver agenda / reservar clase
+// ── SISTEMA DE AGENDADO ──
+let sesionesProgramadas = [
+  { id:1, rutinaId:'r2', nombre:'Cardio — HIIT', icon:'ti-run', iconBg:'var(--green-bg)', iconColor:'var(--green)', fecha:'2025-06-04', hora:'17:00', notas:'Paula · Sala B', coach:'Paula Lemos' },
+  { id:2, rutinaId:'r1', nombre:'Ciclo fuerza — tren superior', icon:'ti-barbell', iconBg:'var(--accent-bg)', iconColor:'var(--accent)', fecha:'2025-06-06', hora:'10:00', notas:'Martín · Sala A', coach:'Martín Gómez' },
+];
+let nextSesionId = 3;
+let agendandoRutina = null;
+let agendandoHora = null;
+
+const MESES_CORTO = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESES_LARGO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS_SEMANA = ['dom','lun','mar','mié','jue','vie','sáb'];
+
+function renderProximasSesiones() {
+  const el = document.getElementById('proximas-sesiones-list');
+  if (!el) return;
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  // Ordenar por fecha y filtrar pasadas
+  const futuras = sesionesProgramadas
+    .filter(s => new Date(s.fecha + 'T00:00:00') >= hoy)
+    .sort((a,b) => new Date(a.fecha) - new Date(b.fecha));
+  if (futuras.length === 0) {
+    el.innerHTML = `<div style="padding:20px;text-align:center;background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius-lg);">
+      <i class="ti ti-calendar-off" style="font-size:24px;color:var(--text-3);display:block;margin-bottom:8px;"></i>
+      <div style="font-size:13px;font-weight:500;color:var(--text-1);margin-bottom:4px;">Sin sesiones agendadas</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:14px;">Agendá tus rutinas asignadas</div>
+      <div class="btn-primary" style="max-width:180px;margin:0 auto;" onclick="abrirPanelAgendar()">+ Agendar sesión</div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = futuras.map(s => {
+    const d = new Date(s.fecha + 'T00:00:00');
+    const dia = d.getDate();
+    const mes = MESES_CORTO[d.getMonth()].toUpperCase();
+    const diasem = DIAS_SEMANA[d.getDay()];
+    return `<div class="sesion-agendada-item">
+      <div class="sa-fecha-badge">
+        <div class="sa-fecha-dia">${dia}</div>
+        <div class="sa-fecha-mes">${mes}</div>
+        <div style="font-size:9px;color:var(--text-3);">${diasem}</div>
+      </div>
+      <div class="sa-divider"></div>
+      <div class="rutina-icon" style="width:34px;height:34px;background:${s.iconBg};color:${s.iconColor};border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">
+        <i class="ti ${s.icon}"></i>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:500;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.nombre}</div>
+        <div style="font-size:11px;color:var(--text-3);">${s.hora} · ${s.notas||''}</div>
+      </div>
+      <div onclick="cancelarSesion(${s.id})" class="sa-cancel" title="Cancelar sesión">
+        <i class="ti ti-x" style="font-size:14px;"></i>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function cancelarSesion(id) {
+  sesionesProgramadas = sesionesProgramadas.filter(s => s.id !== id);
+  renderProximasSesiones();
+  showToast('Sesión cancelada', 'info');
+}
+
+// Panel agendar — paso 1
+function abrirPanelAgendar() {
+  agendandoRutina = null; agendandoHora = null;
+  document.getElementById('ag-paso1').style.display = 'block';
+  document.getElementById('ag-paso2').style.display = 'none';
+  document.getElementById('ag-eyebrow').textContent = 'Nueva sesión';
+  document.getElementById('ag-title').textContent = '¿Qué vas a entrenar?';
+  // Render rutinas asignadas para elegir
+  const list = document.getElementById('ag-rutinas-list');
+  const rutinas = Object.values(coachRutinas);
+  const iconMap = { r1:{bg:"var(--accent-bg)",color:"var(--accent)",icon:"ti-barbell"}, r2:{bg:"var(--green-bg)",color:"var(--green)",icon:"ti-run"}, r3:{bg:"var(--purple-bg)",color:"var(--purple)",icon:"ti-yoga"} };
+  list.innerHTML = Object.entries(coachRutinas).map(([id, r]) => {
+    const ic = iconMap[id] || {bg:"var(--accent-bg)",color:"var(--accent)",icon:"ti-barbell"};
+    const totalEx = r.bloques.reduce((a,b)=>a+b.ejercicios.length,0);
+    return `<div class="ag-rutina-sel" onclick="agSelRutina('${id}','${r.nombre}','${r.coach||''}','${ic.bg}','${ic.color}','${ic.icon}','${totalEx}')">
+      <div class="rutina-icon" style="width:38px;height:38px;background:${ic.bg};color:${ic.color};border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">
+        <i class="ti ${ic.icon}"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:500;color:var(--text-1);">${r.nombre}</div>
+        <div style="font-size:11px;color:var(--text-3);">${r.bloques.length} bloques · ${totalEx} ejercicios · ${r.coach||''}</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size:16px;color:var(--text-3);"></i>
+    </div>`;
+  }).join('');
+  openPanel('panel-agendar', 'ov-agendar');
+}
+
+function agSelRutina(rutinaId, nombre, coach, iconBg, iconColor, iconClass, totalEx) {
+  agendandoRutina = { id:rutinaId, nombre, coach, iconBg, iconColor, icon:iconClass };
+  document.getElementById('ag-paso1').style.display = 'none';
+  document.getElementById('ag-paso2').style.display = 'block';
+  document.getElementById('ag-eyebrow').textContent = 'Elegí cuándo';
+  document.getElementById('ag-title').textContent = nombre;
+  document.getElementById('ag-sel-nombre').textContent = nombre;
+  document.getElementById('ag-sel-meta').textContent = coach || '';
+  const iconEl = document.getElementById('ag-sel-icon');
+  iconEl.style.background = iconBg; iconEl.style.color = iconColor;
+  iconEl.innerHTML = `<i class="ti ${iconClass}"></i>`;
+  // Default fecha = mañana
+  const man = new Date(); man.setDate(man.getDate()+1);
+  document.getElementById('ag-fecha').value = man.toISOString().split('T')[0];
+  document.getElementById('ag-fecha').min = new Date().toISOString().split('T')[0];
+  document.getElementById('ag-notas').value = '';
+  agendandoHora = null;
+  document.querySelectorAll('.ag-hora-btn').forEach(b => b.classList.remove('sel'));
+}
+
+function agVolver() {
+  document.getElementById('ag-paso1').style.display = 'block';
+  document.getElementById('ag-paso2').style.display = 'none';
+  document.getElementById('ag-eyebrow').textContent = 'Nueva sesión';
+  document.getElementById('ag-title').textContent = '¿Qué vas a entrenar?';
+}
+
+function selHora(el, hora) {
+  agendandoHora = hora;
+  document.querySelectorAll('.ag-hora-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function confirmarAgenda() {
+  const fecha = document.getElementById('ag-fecha').value;
+  if (!fecha) { showToast('Elegí una fecha','error'); return; }
+  if (!agendandoHora) { showToast('Elegí un horario','error'); return; }
+  if (!agendandoRutina) return;
+  const notas = document.getElementById('ag-notas').value.trim();
+  const nueva = {
+    id: nextSesionId++,
+    rutinaId: agendandoRutina.id,
+    nombre: agendandoRutina.nombre,
+    icon: agendandoRutina.icon,
+    iconBg: agendandoRutina.iconBg,
+    iconColor: agendandoRutina.iconColor,
+    fecha, hora: agendandoHora,
+    notas: notas || (agendandoRutina.coach || ''),
+    coach: agendandoRutina.coach,
+  };
+  sesionesProgramadas.push(nueva);
+  closePanel('panel-agendar');
+  renderProximasSesiones();
+  // Format readable date
+  const d = new Date(fecha + 'T00:00:00');
+  const legible = `${DIAS_SEMANA[d.getDay()]}. ${d.getDate()} ${MESES_CORTO[d.getMonth()]} · ${agendandoHora}`;
+  showToast('Sesión agendada: ' + legible, 'success');
+}
+
+// Redirigir verAgenda al nuevo panel
+function verAgenda() { abrirPanelAgendar(); }
+function reservarClase(nombre, dia) { closePanel('panel-reserva'); closePanel('panel-agendar'); }
+function confirmarReserva(nombre) { showToast('Reserva confirmada: ' + nombre + ' ✓', 'success'); }
+
+// Historial
+function verHistorial() {
+  openPanel('panel-historial', 'ov-historial');
+}
+
+// ── Stored routines (in-memory) ──
+let myRutinas = [
+  {
+    id: 1,
+    nombre: 'Mi rutina de empuje',
+    notas: 'Descanso 90 seg entre bloques.',
+    bloques: [
+      { nombre: 'Bloque A — Press', ejercicios: [
+        { nombre: 'Press de banca', series: '4', reps: '8', nota: '70 kg' },
+        { nombre: 'Press inclinado', series: '3', reps: '10', nota: '55 kg' },
+        { nombre: 'Aperturas con mancuernas', series: '3', reps: '12', nota: '16 kg' },
+      ]},
+      { nombre: 'Bloque B — Tríceps', ejercicios: [
+        { nombre: 'Extensión de tríceps', series: '3', reps: '12', nota: 'polea' },
+        { nombre: 'Press cerrado', series: '3', reps: '10', nota: '50 kg' },
+        { nombre: 'Fondos en banco', series: '3', reps: '15', nota: 'peso corp.' },
+      ]}
+    ]
+  }
+];
+let nextRutinaId = 2;
+
+function renderPropias() {
+  const empty = document.getElementById('propias-empty');
+  const cards = document.getElementById('propias-cards');
+  if (!empty || !cards) return;
+  if (myRutinas.length === 0) {
+    empty.style.display = 'block'; cards.style.display = 'none';
+  } else {
+    empty.style.display = 'none'; cards.style.display = 'block';
+    const bgColors = { 0:'var(--amber-bg)', 1:'var(--accent-bg)', 2:'var(--purple-bg)', 3:'var(--green-bg)' };
+    const txColors = { 0:'var(--amber)', 1:'var(--accent)', 2:'var(--purple)', 3:'var(--green)' };
+    cards.innerHTML = `<div class="sec-header"><div class="sec-title">Mis rutinas</div><div class="sec-action" onclick="trainTab('crear')">+ Nueva</div></div>` +
+      myRutinas.map((r, i) => {
+        const totalEx = r.bloques.reduce((a,b) => a + b.ejercicios.length, 0);
+        const bg = bgColors[i % 4], tx = txColors[i % 4];
+        return `<div class="rutina-card" onclick="openMyRutina(${r.id})">
+          <div class="rutina-header">
+            <div class="rutina-icon" style="background:${bg};color:${tx};"><i class="ti ti-dumbbell"></i></div>
+            <div class="rutina-info">
+              <div class="rutina-name">${r.nombre}</div>
+              <div class="rutina-meta">${r.bloques.length} bloques · ${totalEx} ejercicios · creada por vos</div>
+            </div>
+            <i class="ti ti-chevron-right" style="font-size:16px;color:var(--text-3);"></i>
+          </div>
+          <div class="rutina-tags">
+            <span class="rtag rtag-amber">Propia</span>
+            <span class="rtag rtag-default">${totalEx * 4} min est.</span>
+          </div>
+        </div>`;
+      }).join('');
+  }
+}
+
+// Coach rutinas data
+const coachRutinas = {
+  r1: { nombre:'Ciclo fuerza — tren superior', coach:'Martín Gómez · Semana 1/6', notas:'Calentá 5 min. Descanso 3 min en fuerza, 90 seg en accesorios.',
+    bloques:[
+      { nombre:'Movimientos primarios', ejercicios:[{nombre:'Press de banca',series:'4',reps:'5',nota:'85–90 kg'},{nombre:'Dominadas con lastre',series:'4',reps:'6',nota:'+10 kg'}]},
+      { nombre:'Accesorios', ejercicios:[{nombre:'Press militar',series:'3',reps:'8',nota:'50 kg'},{nombre:'Remo con barra',series:'3',reps:'10',nota:'70 kg'},{nombre:'Curl de bíceps',series:'3',reps:'12',nota:'18 kg'},{nombre:'Extensión tríceps',series:'3',reps:'12',nota:'polea'}]},
+      { nombre:'Core', ejercicios:[{nombre:'Plancha abdominal',series:'3',reps:'45 seg',nota:''},{nombre:'Rueda abdominal',series:'3',reps:'10',nota:''}]},
+      { nombre:'Movilidad', ejercicios:[{nombre:'Dislocación hombros',series:'2',reps:'10',nota:'palo'},{nombre:'Pectorales doorway',series:'2',reps:'30 seg',nota:''}]},
+    ]},
+  r2: { nombre:'Cardio HIIT — nivel intermedio', coach:'Martín Gómez', notas:'20 seg trabajo / 10 seg descanso × 8 rondas.',
+    bloques:[
+      { nombre:'Activación', ejercicios:[{nombre:'Salto en el lugar',series:'8',reps:'20 seg',nota:''},{nombre:'Jumping jacks',series:'8',reps:'20 seg',nota:''}]},
+      { nombre:'HIIT principal', ejercicios:[{nombre:'Burpees',series:'8',reps:'20 seg',nota:''},{nombre:'Mountain climbers',series:'8',reps:'20 seg',nota:''},{nombre:'Squat jump',series:'8',reps:'20 seg',nota:''}]},
+      { nombre:'Cool down', ejercicios:[{nombre:'Marcha en el lugar',series:'1',reps:'3 min',nota:''},{nombre:'Estiramiento isquios',series:'1',reps:'60 seg',nota:'c/lado'}]},
+    ]},
+  r3: { nombre:'Movilidad y activación', coach:'Martín Gómez', notas:'Ideal como calentamiento o recuperación activa.',
+    bloques:[
+      { nombre:'Cadera y espalda', ejercicios:[{nombre:'Hip 90/90',series:'2',reps:'60 seg',nota:'c/lado'},{nombre:'Gato-camello',series:'2',reps:'10',nota:''},{nombre:'Pigeon pose',series:'2',reps:'45 seg',nota:'c/lado'}]},
+      { nombre:'Hombros y tórax', ejercicios:[{nombre:'Rotación torácica',series:'2',reps:'10',nota:'c/lado'},{nombre:'Dislocación con banda',series:'2',reps:'12',nota:'banda'},{nombre:'Apertura T-spine',series:'2',reps:'8',nota:''}]},
+    ]}
+};
+
+function openRutina(id) {
+  const r = coachRutinas[id];
+  if (!r) return;
+  document.getElementById('dr-coach').textContent = r.coach;
+  document.getElementById('dr-nombre').textContent = r.nombre;
+  document.getElementById('dr-body').innerHTML = buildRutinaBody(r, false);
+  openPanel('panel-rutina', 'ov-rutina');
+}
+
+function openMyRutina(id) {
+  const r = myRutinas.find(x => x.id === id);
+  if (!r) return;
+  currentOpenRutinaId = id;
+  document.getElementById('mr-nombre').textContent = r.nombre;
+  document.getElementById('mr-body').innerHTML = buildRutinaBody(r, true); // true = solo iniciar, sin encuesta
+  openPanel('panel-myrutina', 'ov-myrutina');
+}
+
+function buildRutinaBody(r, isMine) {
+  let html = '';
+  r.bloques.forEach((b, bi) => {
+    html += `<div class="dp-bloque">
+      <div class="dp-bloque-title">Bloque ${String.fromCharCode(65+bi)} — ${b.nombre||'Sin nombre'}</div>`;
+    b.ejercicios.forEach((e, ei) => {
+      html += `<div class="dp-ex">
+        <div class="dp-ex-num">${ei+1}</div>
+        <div style="flex:1;"><div class="dp-ex-name">${e.nombre}</div><div class="dp-ex-det">${e.series} series × ${e.reps} reps</div></div>
+        <div class="dp-ex-note">${e.nota||''}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  if (r.notas) html += `<div style="background:var(--bg);border-radius:var(--radius-md);padding:12px;margin-top:4px;">
+    <div style="font-size:10px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Notas</div>
+    <div style="font-size:13px;color:var(--text-2);line-height:1.5;">${r.notas}</div>
+  </div>`;
+  // isMine = mis rutinas propias (sin registro), !isMine = rutinas del coach (con registro)
+  const registrarBtn = !isMine
+    ? `<div class="btn-primary" style="margin-top:16px;" onclick="closeAllPanels();abrirRegistrarSesion('${r.nombre || ''}','${r.coach || ''}','Rutina del coach')">
+        <i class="ti ti-player-play" style="margin-right:6px;"></i>Iniciar y registrar sesión
+      </div>`
+    : `<div class="btn-primary" style="margin-top:16px;" onclick="closeAllPanels();showToast('¡Sesión iniciada! 💪','success')">
+        <i class="ti ti-player-play" style="margin-right:6px;"></i>Iniciar rutina
+      </div>`;
+  html += registrarBtn;
+  return html;
+}
+
+// Crear rutinas
+let bloqueCount = 0;
+let exCount = 0;
+
+function addBloque() {
+  bloqueCount++;
+  const id = 'bloque-' + bloqueCount;
+  const wrap = document.getElementById('cr-bloques');
+  const div = document.createElement('div');
+  div.className = 'bloque-wrap'; div.id = id;
+  div.innerHTML = `<div class="bloque-header">
+      <div class="bloque-num">${bloqueCount}</div>
+      <input class="bloque-name-input" placeholder="Nombre del bloque (ej: Press y jalones)"/>
+      <i class="ti ti-trash bloque-del" onclick="removeBloque('${id}')"></i>
+    </div>
+    <div class="bloque-exs" id="${id}-exs"></div>
+    <div class="add-ex-btn" onclick="addEjercicio('${id}-exs')"><i class="ti ti-plus"></i>Agregar ejercicio</div>`;
+  wrap.appendChild(div);
+  addEjercicio(id + '-exs');
+}
+
+function removeBloque(id) {
+  const el = document.getElementById(id); if (el) el.remove();
+  document.querySelectorAll('#cr-bloques .bloque-wrap').forEach((b,i) => {
+    const n = b.querySelector('.bloque-num'); if(n) n.textContent = i+1;
+  });
+  bloqueCount = document.querySelectorAll('#cr-bloques .bloque-wrap').length;
+}
+
+function addEjercicio(containerId) {
+  exCount++;
+  const eid = 'ex-' + exCount;
+  const container = document.getElementById(containerId); if(!container) return;
+  const row = document.createElement('div');
+  row.className = 'ex-row'; row.id = eid;
+  row.innerHTML = `<i class="ti ti-grip-vertical ex-drag"></i>
+    <input class="ex-name-input" placeholder="Nombre del ejercicio"/>
+    <div class="ex-mini-wrap"><input class="ex-mini-input" type="number" min="1" max="20" value="3" id="${eid}-s"/><div class="ex-mini-label">series</div></div>
+    <div class="ex-mini-wrap"><input class="ex-mini-input" type="number" min="1" max="100" value="10" id="${eid}-r"/><div class="ex-mini-label">reps</div></div>
+    <div class="ex-mini-wrap" style="min-width:60px;"><input class="ex-note-input" placeholder="Notas"/><div class="ex-mini-label">nota</div></div>
+    <i class="ti ti-x ex-del-btn" onclick="removeEjercicio('${eid}')"></i>`;
+  container.appendChild(row);
+}
+
+function removeEjercicio(id) { const el = document.getElementById(id); if(el) el.remove(); }
+
+function guardarRutina() {
+  const nombre = document.getElementById('cr-nombre').value.trim();
+  if (!nombre) { document.getElementById('cr-nombre').style.borderColor='var(--red)'; return; }
+  document.getElementById('cr-nombre').style.borderColor='';
+  const notas = document.getElementById('cr-notas').value.trim();
+  const bloques = [];
+  document.querySelectorAll('#cr-bloques .bloque-wrap').forEach(bEl => {
+    const bNombre = bEl.querySelector('.bloque-name-input').value.trim() || 'Bloque';
+    const ejercicios = [];
+    bEl.querySelectorAll('.ex-row').forEach(eEl => {
+      const enombre = eEl.querySelector('.ex-name-input').value.trim(); if(!enombre) return;
+      ejercicios.push({ nombre:enombre, series:eEl.querySelector('[id$="-s"]').value||'3', reps:eEl.querySelector('[id$="-r"]').value||'10', nota:eEl.querySelector('.ex-note-input').value.trim() });
+    });
+    if(ejercicios.length>0) bloques.push({ nombre:bNombre, ejercicios });
+  });
+  if(bloques.length===0){ showToast('Agregá al menos un ejercicio','error'); return; }
+  myRutinas.push({ id:nextRutinaId++, nombre, notas, bloques });
+  document.getElementById('cr-nombre').value='';
+  document.getElementById('cr-notas').value='';
+  document.getElementById('cr-bloques').innerHTML='';
+  bloqueCount=0;
+  showToast('Rutina guardada ✓','success');
+  trainTab('propias');
+}
+
+function editMyRutina() { closePanel('panel-myrutina'); trainTab('crear'); }
+
+document.getElementById('ttab-crear').addEventListener('click', function() {
+  if(document.querySelectorAll('#cr-bloques .bloque-wrap').length===0) addBloque();
+});
+
+// ══════════════════════════════════════════
+// PROGRESO — Objetivos & PRs
+// ══════════════════════════════════════════
+const CAT_CONFIG = {
+  fuerza:  { icon:'ti-barbell',        bg:'var(--accent-bg)',  color:'var(--accent)',  bar:'var(--accent)' },
+  cardio:  { icon:'ti-run',            bg:'var(--green-bg)',   color:'var(--green)',   bar:'var(--green)' },
+  peso:    { icon:'ti-scale',          bg:'var(--purple-bg)',  color:'var(--purple)',  bar:'var(--purple)' },
+  habito:  { icon:'ti-calendar-check', bg:'var(--amber-bg)',   color:'var(--amber)',   bar:'var(--amber)' },
+};
+
+let objetivos = [
+  { id:1, nombre:'Press banca 100 kg', actual:88, meta:100, unidad:'kg', cat:'fuerza' },
+  { id:2, nombre:'Bajar a 78 kg', actual:82, meta:78, unidad:'kg', cat:'peso', invertido:true },
+  { id:3, nombre:'4 sesiones/semana', actual:3, meta:4, unidad:'sesiones', cat:'habito' },
+];
+let nextObjId = 4;
+let selectedCat = 'fuerza';
+
+let prs = [
+  { id:1, ejercicio:'Sentadilla',     valor:110, anterior:100, unidad:'kg', fecha:'30 may 2025' },
+  { id:2, ejercicio:'Press de banca', valor:88,  anterior:80,  unidad:'kg', fecha:'26 may 2025' },
+  { id:3, ejercicio:'Peso muerto',    valor:140, anterior:125, unidad:'kg', fecha:'20 may 2025' },
+];
+let nextPRId = 4;
+
+function calcPct(o) {
+  if (o.invertido) {
+    const start = o.meta + (o.meta * 0.1) + 4; // approximate starting point
+    const pct = Math.round(((start - o.actual) / (start - o.meta)) * 100);
+    return Math.min(100, Math.max(0, pct));
+  }
+  return Math.round(Math.min(100, Math.max(0, (o.actual / o.meta) * 100)));
+}
+
+function isComplete(o) {
+  return o.invertido ? o.actual <= o.meta : o.actual >= o.meta;
+}
+
+function renderObjetivos() {
+  const el = document.getElementById('objetivos-list'); if(!el) return;
+  if (objetivos.length === 0) {
+    el.innerHTML = `<div style="background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;margin-bottom:16px;">
+      <i class="ti ti-target" style="font-size:28px;color:var(--text-3);display:block;margin-bottom:10px;"></i>
+      <div style="font-size:14px;font-weight:500;color:var(--text-1);margin-bottom:4px;">Sin objetivos activos</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:16px;">Creá un objetivo y seguí tu progreso</div>
+      <div class="btn-primary" style="max-width:200px;margin:0 auto;" onclick="openPanel('panel-obj-new','ov-obj-new')">+ Crear objetivo</div>
+    </div>`; return;
+  }
+  el.innerHTML = objetivos.map(o => {
+    const cfg = CAT_CONFIG[o.cat]||CAT_CONFIG.fuerza;
+    const pct = calcPct(o);
+    const done = isComplete(o);
+    return `<div class="obj-card${done?' obj-completed':''}" onclick="openObjDetail(${o.id})">
+      <div class="obj-card-header">
+        <div class="obj-cat-icon" style="background:${cfg.bg};color:${cfg.color};"><i class="ti ${cfg.icon}"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="obj-nombre">${o.nombre}</div>
+          <div class="obj-valores">Actual: ${o.actual} ${o.unidad} · Meta: ${o.meta} ${o.unidad}</div>
+        </div>
+        <div class="obj-pct-label" style="color:${done?'var(--green)':cfg.color}">${done?'✓':pct+'%'}</div>
+      </div>
+      <div class="occ-bar-wrap"><div class="occ-bar-fill" style="width:${pct}%;background:${done?'var(--green)':cfg.bar};transition:width .4s ease;"></div></div>
+      <div class="obj-upd-btn" onclick="event.stopPropagation();openUpdatePanel(${o.id})">
+        ${done?'🎉 Cumplido — actualizar':'Actualizar progreso'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPRs() {
+  const el = document.getElementById('prs-list'); if(!el) return;
+  if (prs.length === 0) {
+    el.innerHTML = `<div style="background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;margin-bottom:16px;">
+      <i class="ti ti-trophy" style="font-size:28px;color:var(--text-3);display:block;margin-bottom:10px;"></i>
+      <div style="font-size:14px;font-weight:500;color:var(--text-1);margin-bottom:4px;">Sin marcas personales</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:16px;">Registrá tus mejores marcas</div>
+      <div class="btn-primary" style="max-width:200px;margin:0 auto;" onclick="openPRPanel(null)">+ Agregar marca</div>
+    </div>`; return;
+  }
+  const bgs = ['var(--amber-bg)','var(--accent-bg)','var(--green-bg)','var(--purple-bg)'];
+  const txs = ['var(--amber)','var(--accent)','var(--green)','var(--purple)'];
+  el.innerHTML = `<div style="display:flex;flex-direction:column;background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px;">` +
+    prs.map((p,i) => {
+      const diff = p.anterior!=null ? p.valor - p.anterior : null;
+      return `<div class="pr-card" style="border-radius:0;border:none;border-bottom:.5px solid var(--border-light);" onclick="openPRPanel(${p.id})">
+        <div class="pr-trophy" style="background:${bgs[i%4]};color:${txs[i%4]};"><i class="ti ti-trophy"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="pr-name">${p.ejercicio}</div>
+          <div class="pr-date">${p.fecha}</div>
+        </div>
+        <div>
+          <div class="pr-valor">${p.valor} <span style="font-size:12px;font-weight:400;color:var(--text-3);">${p.unidad}</span></div>
+          ${diff!=null?`<div class="pr-diff${diff>0?'':' neutral'}">${diff>0?'+':''}${diff} ${p.unidad} vs anterior</div>`:''}
+        </div>
+      </div>`;
+    }).join('') + `</div>`;
+}
+
+function openObjDetail(id) {
+  const o = objetivos.find(x=>x.id===id); if(!o) return;
+  const cfg = CAT_CONFIG[o.cat]||CAT_CONFIG.fuerza;
+  const pct = calcPct(o);
+  const done = isComplete(o);
+  document.getElementById('obj-detail-title').textContent = o.nombre;
+  document.getElementById('obj-detail-body').innerHTML = `
+    <div style="background:var(--bg);border-radius:var(--radius-md);padding:14px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <div style="font-size:12px;color:var(--text-3);">Actual: <strong style="color:var(--text-1);">${o.actual} ${o.unidad}</strong></div>
+        <div style="font-size:12px;color:var(--text-3);">Meta: <strong style="color:var(--text-1);">${o.meta} ${o.unidad}</strong></div>
+      </div>
+      <div class="occ-bar-wrap"><div class="occ-bar-fill" style="width:${pct}%;background:${done?'var(--green)':cfg.bar};"></div></div>
+      <div style="text-align:center;margin-top:8px;font-size:15px;font-weight:500;color:${done?'var(--green)':cfg.color};">${done?'🎉 Objetivo cumplido':pct+'% completado'}</div>
+    </div>
+    <div class="btn-primary" onclick="closePanel('panel-obj-detail');openUpdatePanel(${id})">Actualizar progreso</div>
+    <div class="btn-secondary" onclick="closePanel('panel-obj-detail');openEditObj(${id})">Editar objetivo</div>`;
+  document.getElementById('obj-detail-del').onclick = () => eliminarObjetivo(id);
+  openPanel('panel-obj-detail', 'ov-obj-detail');
+}
+
+function openEditObj(id) {
+  const o = objetivos.find(x=>x.id===id); if(!o) return;
+  document.getElementById('obj-form-ey').textContent = 'Editar objetivo';
+  document.getElementById('obj-form-title').textContent = 'Modificar objetivo';
+  document.getElementById('obj-edit-id').value = id;
+  document.getElementById('obj-nombre').value = o.nombre;
+  document.getElementById('obj-actual').value = o.actual;
+  document.getElementById('obj-meta').value = o.meta;
+  document.getElementById('obj-unidad').value = o.unidad;
+  selectedCat = o.cat;
+  document.querySelectorAll('.cat-opt').forEach(c => c.classList.toggle('active', c.dataset.val===o.cat));
+  openPanel('panel-obj-new', 'ov-obj-new');
+}
+
+function eliminarObjetivo(id) {
+  objetivos = objetivos.filter(x=>x.id!==id);
+  closePanel('panel-obj-detail');
+  renderObjetivos();
+  showToast('Objetivo eliminado','info');
+}
+
+function selCat(el) {
+  document.querySelectorAll('.cat-opt').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  selectedCat = el.dataset.val;
+}
+
+function guardarObjetivo() {
+  const nombre = document.getElementById('obj-nombre').value.trim();
+  const actual = parseFloat(document.getElementById('obj-actual').value);
+  const meta   = parseFloat(document.getElementById('obj-meta').value);
+  const unidad = document.getElementById('obj-unidad').value.trim()||'u';
+  if (!nombre||isNaN(actual)||isNaN(meta)) {
+    if(!nombre) document.getElementById('obj-nombre').style.borderColor='var(--red)';
+    return;
+  }
+  document.getElementById('obj-nombre').style.borderColor='';
+  const editId = parseInt(document.getElementById('obj-edit-id').value);
+  const invertido = nombre.toLowerCase().includes('baj') || (meta < actual && !nombre.toLowerCase().includes('subi'));
+  if (editId) {
+    const idx = objetivos.findIndex(x=>x.id===editId);
+    if(idx!==-1) objetivos[idx] = {...objetivos[idx], nombre, actual, meta, unidad, cat:selectedCat, invertido};
+  } else {
+    objetivos.push({ id:nextObjId++, nombre, actual, meta, unidad, cat:selectedCat, invertido });
+  }
+  ['obj-nombre','obj-actual','obj-meta','obj-unidad'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('obj-edit-id').value='';
+  document.getElementById('obj-form-ey').textContent='Nuevo objetivo';
+  document.getElementById('obj-form-title').textContent='¿Qué querés lograr?';
+  selectedCat='fuerza';
+  document.querySelectorAll('.cat-opt').forEach(c=>c.classList.toggle('active',c.dataset.val==='fuerza'));
+  closePanel('panel-obj-new');
+  renderObjetivos();
+  showToast(editId?'Objetivo actualizado ✓':'Objetivo creado ✓','success');
+}
+
+function openUpdatePanel(id) {
+  const o = objetivos.find(x=>x.id===id); if(!o) return;
+  document.getElementById('upd-id').value = id;
+  document.getElementById('upd-title').textContent = o.nombre;
+  document.getElementById('upd-actual-label').textContent = o.actual+' '+o.unidad;
+  document.getElementById('upd-meta-label').textContent = o.meta+' '+o.unidad;
+  const pct = calcPct(o);
+  document.getElementById('upd-bar').style.width = pct+'%';
+  document.getElementById('upd-pct-label').textContent = pct+'%';
+  document.getElementById('upd-nuevo').value = o.actual;
+  openPanel('panel-obj-update', 'ov-obj-update');
+}
+
+function confirmarUpdate() {
+  const id = parseInt(document.getElementById('upd-id').value);
+  const nuevo = parseFloat(document.getElementById('upd-nuevo').value);
+  if (isNaN(nuevo)) { showToast('Ingresá un valor válido','error'); return; }
+  const idx = objetivos.findIndex(x=>x.id===id);
+  const yaEstabaCompleto = idx !== -1 ? isComplete(objetivos[idx]) : false;
+  if (idx!==-1) objetivos[idx].actual = nuevo;
+  closePanel('panel-obj-update');
+  renderObjetivos();
+  const ahora = idx !== -1 ? objetivos[idx] : null;
+  const ahoraCompleto = ahora ? isComplete(ahora) : false;
+  // Si recién se completó (no estaba antes), ofrecer publicar en feed
+  if (!yaEstabaCompleto && ahoraCompleto && ahora) {
+    setTimeout(() => openPublicarObjetivo(ahora), 400);
+  } else {
+    showToast(ahoraCompleto ? '🎉 ¡Objetivo ya cumplido!' : 'Progreso actualizado ✓', 'success');
+  }
+}
+
+function openPublicarObjetivo(obj) {
+  document.getElementById('pub-obj-nombre').textContent = obj.nombre;
+  document.getElementById('pub-obj-valores').textContent = obj.actual + ' ' + obj.unidad + ' — meta alcanzada';
+  openPanel('panel-pub-objetivo', 'ov-pub-objetivo');
+}
+
+function publicarEnFeed() {
+  closePanel('panel-pub-objetivo');
+  showToast('🎉 ¡Publicado en el feed de CrossFit Norte!', 'success');
+}
+
+function openPRPanel(id) {
+  if (id) {
+    const p = prs.find(x=>x.id===id); if(!p) return;
+    document.getElementById('pr-form-ey').textContent='Editar marca personal';
+    document.getElementById('pr-form-title').textContent=p.ejercicio;
+    document.getElementById('pr-edit-id').value=id;
+    document.getElementById('pr-ejercicio').value=p.ejercicio;
+    document.getElementById('pr-valor').value=p.valor;
+    document.getElementById('pr-unidad').value=p.unidad;
+    document.getElementById('pr-anterior').value=p.anterior||'';
+    document.getElementById('pr-del-btn').style.display='block';
+  } else {
+    document.getElementById('pr-form-ey').textContent='Nueva marca personal';
+    document.getElementById('pr-form-title').textContent='¿Cuál es tu PR?';
+    document.getElementById('pr-edit-id').value='';
+    document.getElementById('pr-ejercicio').value='';
+    document.getElementById('pr-valor').value='';
+    document.getElementById('pr-unidad').value='kg';
+    document.getElementById('pr-anterior').value='';
+    document.getElementById('pr-del-btn').style.display='none';
+  }
+  openPanel('panel-pr','ov-pr');
+}
+
+function guardarPR() {
+  const ejercicio = document.getElementById('pr-ejercicio').value.trim();
+  const valor = parseFloat(document.getElementById('pr-valor').value);
+  const unidad = document.getElementById('pr-unidad').value.trim()||'kg';
+  const anterior = parseFloat(document.getElementById('pr-anterior').value)||null;
+  if (!ejercicio||isNaN(valor)) { if(!ejercicio) document.getElementById('pr-ejercicio').style.borderColor='var(--red)'; return; }
+  document.getElementById('pr-ejercicio').style.borderColor='';
+  const hoy = new Date();
+  const fecha = hoy.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][hoy.getMonth()]+' '+hoy.getFullYear();
+  const editId = parseInt(document.getElementById('pr-edit-id').value);
+  if (editId) {
+    const idx = prs.findIndex(x=>x.id===editId);
+    if(idx!==-1) prs[idx]={...prs[idx], ejercicio, valor, unidad, anterior, fecha};
+  } else {
+    prs.unshift({ id:nextPRId++, ejercicio, valor, unidad, anterior, fecha });
+  }
+  closePanel('panel-pr');
+  renderPRs();
+  showToast(editId?'Marca actualizada ✓':'¡Nuevo PR registrado! 🏆','success');
+}
+
+function eliminarPR() {
+  const id = parseInt(document.getElementById('pr-edit-id').value);
+  prs = prs.filter(x=>x.id!==id);
+  closePanel('panel-pr');
+  renderPRs();
+  showToast('Marca eliminada','info');
+}
+
+// ══════════════════════════════════════════
+// PLUS MODULE
+// ══════════════════════════════════════════
+function plusNav(module) {
+  const detail = document.getElementById('plus-detail');
+  const panels = ['nutricion','kinesiologia','calendario'];
+  const activePanel = document.getElementById('plus-detail-' + module);
+  const isOpen = activePanel.style.display === 'block';
+  panels.forEach(m => {
+    const card = document.getElementById('plus-' + m);
+    if(card) card.style.borderColor='var(--border)';
+    document.getElementById('plus-detail-' + m).style.display='none';
+  });
+  if (isOpen) {
+    detail.style.display='none';
+  } else {
+    detail.style.display='block';
+    activePanel.style.display='block';
+    document.getElementById('plus-' + module).style.borderColor='var(--accent)';
+    setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+  }
+}
+
+function closePlusDetail() {
+  const d = document.getElementById('plus-detail');
+  if(d) d.style.display='none';
+  ['nutricion','kinesiologia','calendario'].forEach(m=>{
+    const c=document.getElementById('plus-detail-'+m); if(c) c.style.display='none';
+    const card=document.getElementById('plus-'+m); if(card) card.style.borderColor='var(--border)';
+  });
+}
+
+function enviarMensajeProf(nombre) {
+  showToast('Abriendo chat con '+nombre+'…','info');
+}
+
+// ══════════════════════════════════════════
+// PERFIL
+// ══════════════════════════════════════════
+function abrirConfigRow(nombre) {
+  if(nombre==='notif'){
+    showToast('Notificaciones: activadas','info');
+    return;
+  }
+  if(nombre==='apariencia'){
+    showToast('Modo oscuro próximamente','info');
+    return;
+  }
+  showToast('Abriendo '+nombre+'…','info');
+}
+
+function abrirMensajeCoach() {
+  openPanel('panel-comentarios','ov-comentarios');
+  document.getElementById('coment-post-title').textContent='Chat con Martín Gómez';
+  document.getElementById('coment-list').innerHTML=`
+    <div style="display:flex;gap:10px;padding:12px 0;border-bottom:.5px solid var(--border-light);">
+      <div style="width:30px;height:30px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;">MG</div>
+      <div style="flex:1;"><div style="font-size:12px;font-weight:500;color:var(--text-1);margin-bottom:3px;">Martín Gómez <span style="font-size:10px;color:var(--text-3);font-weight:400;">ayer</span></div>
+        <div style="font-size:13px;color:var(--text-2);">Esta semana subimos el volumen. ¿Cómo te sentiste con el peso del press?</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;padding:12px 0;border-bottom:.5px solid var(--border-light);">
+      <div style="background:var(--accent-bg);border-radius:12px 2px 12px 12px;padding:10px 14px;font-size:13px;color:var(--accent);max-width:80%;">Muy bien! Llegué a 88 kg x5. El próximo lunes vamos por 90.</div>
+    </div>`;
+}
+
+
+// ══════════════════════════════════════════
+// REGISTRAR SESIÓN + ENCUESTA
+// ══════════════════════════════════════════
+const PANEL_OV_EXTRA = {
+  'panel-registrar':     'ov-registrar',
+  'panel-membresia':     'ov-membresia',
+  'panel-pagos':         'ov-pagos',
+  'panel-editar-perfil': 'ov-editar-perfil',
+  'panel-privacidad':    'ov-privacidad',
+  'panel-pub-objetivo':  'ov-pub-objetivo',
+  'panel-agendar':       'ov-agendar',
+};
+// Merge into existing PANEL_OV
+Object.assign(PANEL_OV, PANEL_OV_EXTRA);
+
+let encRespuestas = { dolor:'no', energia:null, entreno:null, coach:null };
+let registrandoRutinaId = null;
+
+function abrirRegistrarSesion(nombre, coach, tipo) {
+  registrandoRutinaId = nombre;
+  const hoy = new Date();
+  const fecha = hoy.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][hoy.getMonth()]+' '+hoy.getFullYear();
+  document.getElementById('reg-rutina-nombre').textContent = nombre || 'Sesión libre';
+  document.getElementById('reg-tipo').textContent = tipo || 'Rutina del coach';
+  document.getElementById('reg-eyebrow').textContent = coach ? 'Coach: '+coach.split(' ·')[0] : 'Registrar sesión';
+  document.getElementById('reg-fecha').textContent = fecha;
+  // reset encuesta
+  encRespuestas = { dolor:'no', energia:null, entreno:null, coach:null };
+  document.getElementById('reg-paso1').style.display = 'block';
+  document.getElementById('reg-paso2').style.display = 'none';
+  ['enc-energia','enc-entreno','enc-coach'].forEach(id => {
+    document.querySelectorAll('#'+id+' .enc-num-btn').forEach(b => b.classList.remove('sel'));
+  });
+  document.getElementById('dolor-no').classList.add('active');
+  document.getElementById('dolor-si').classList.remove('active');
+  const coment = document.getElementById('enc-comentario');
+  if (coment) coment.value = '';
+  openPanel('panel-registrar', 'ov-registrar');
+}
+
+function irEncuesta() {
+  document.getElementById('reg-paso1').style.display = 'none';
+  document.getElementById('reg-paso2').style.display = 'block';
+}
+function volverPaso1() {
+  document.getElementById('reg-paso1').style.display = 'block';
+  document.getElementById('reg-paso2').style.display = 'none';
+}
+
+function selDolor(val) {
+  encRespuestas.dolor = val;
+  document.getElementById('dolor-no').classList.toggle('active', val==='no');
+  document.getElementById('dolor-si').classList.toggle('active', val==='si');
+}
+
+function selEscala(campo, val, el) {
+  encRespuestas[campo] = val;
+  const container = el.closest('.enc-escala');
+  container.querySelectorAll('.enc-num-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function registrarSinEncuesta() {
+  closePanel('panel-registrar');
+  closeAllPanels();
+  showToast('Sesión registrada ✓', 'success');
+}
+
+function guardarSesion() {
+  const faltantes = [];
+  if (!encRespuestas.energia) faltantes.push('energía');
+  if (!encRespuestas.entreno) faltantes.push('entrenamiento');
+  if (!encRespuestas.coach)   faltantes.push('coach');
+  if (faltantes.length > 0) {
+    showToast('Completá: '+faltantes.join(', '),'error');
+    return;
+  }
+  closeAllPanels();
+  const dolorTxt = encRespuestas.dolor==='si' ? ' · ⚠️ reportó molestia' : '';
+  showToast('Sesión guardada ✓'+dolorTxt, 'success');
+}
+
+// ══════════════════════════════════════════
+// MIS RUTINAS — eliminar
+// ══════════════════════════════════════════
+let currentOpenRutinaId = null;
+
+function eliminarMyRutina() {
+  if (!currentOpenRutinaId) return;
+  myRutinas = myRutinas.filter(r => r.id !== currentOpenRutinaId);
+  closePanel('panel-myrutina');
+  renderPropias();
+  showToast('Rutina eliminada','info');
+}
+
+// ══════════════════════════════════════════
+// PERFIL PANELS
+// ══════════════════════════════════════════
+function abrirEditarPerfil()  { openPanel('panel-editar-perfil','ov-editar-perfil'); }
+function abrirPanelMembresia(){ openPanel('panel-membresia','ov-membresia'); }
+function abrirHistorialPagos(){ openPanel('panel-pagos','ov-pagos'); }
+function abrirPrivacidad()    { openPanel('panel-privacidad','ov-privacidad'); }
+
+function guardarPerfil() {
+  const nombre = document.getElementById('edit-nombre').value.trim();
+  if (!nombre) return;
+  const initials = nombre.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  const disp = document.getElementById('perfil-nombre-display');
+  if (disp) disp.textContent = nombre;
+  const av = document.getElementById('perfil-av-display');
+  if (av) av.textContent = initials;
+  closePanel('panel-editar-perfil');
+  showToast('Perfil actualizado ✓','success');
+}
+
+let notifActivas = true;
+function toggleNotificaciones(row) {
+  notifActivas = !notifActivas;
+  const el = document.getElementById('notif-estado');
+  if (el) el.textContent = notifActivas ? 'Activadas' : 'Desactivadas';
+  showToast('Notificaciones '+(notifActivas?'activadas':'desactivadas'),'info');
+}
+
+let modoOscuro = false;
+function toggleApariencia(row) {
+  modoOscuro = !modoOscuro;
+  const val = document.getElementById('apariencia-val');
+  if (val) val.textContent = modoOscuro ? 'Oscuro' : 'Claro';
+  const icon = document.getElementById('apariencia-icon');
+  if (icon) { icon.className = modoOscuro ? 'ti ti-sun' : 'ti ti-moon'; }
+  const root = document.documentElement;
+  if (modoOscuro) {
+    root.style.setProperty('--bg','#1a1a1a');
+    root.style.setProperty('--surface','#242424');
+    root.style.setProperty('--border','#333');
+    root.style.setProperty('--border-light','#2a2a2a');
+    root.style.setProperty('--t1','#f0f0ee');
+    root.style.setProperty('--t2','#a0a09e');
+    root.style.setProperty('--t3','#666');
+    root.style.setProperty('--text-1','#f0f0ee');
+    root.style.setProperty('--text-2','#a0a09e');
+    root.style.setProperty('--text-3','#666');
+  } else {
+    root.style.setProperty('--bg','#f7f7f6');
+    root.style.setProperty('--surface','#ffffff');
+    root.style.setProperty('--border','#e8e8e6');
+    root.style.setProperty('--border-light','#f0f0ee');
+    root.style.setProperty('--t1','#111110');
+    root.style.setProperty('--t2','#6b6b68');
+    root.style.setProperty('--t3','#9b9b98');
+    root.style.setProperty('--text-1','#111110');
+    root.style.setProperty('--text-2','#6b6b68');
+    root.style.setProperty('--text-3','#9b9b98');
+  }
+  showToast('Modo '+(modoOscuro?'oscuro':'claro')+' activado','info');
+}
+
+function cerrarSesion() {
+  if (confirm('¿Cerrar sesión?')) {
+    showToast('Hasta pronto, Lucas 👋','info');
+  }
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+renderObjetivos();
+renderPRs();
+renderProximasSesiones();
+</script>
+
+    <!-- ══ PANEL: REGISTRAR SESIÓN + ENCUESTA ══ -->
+    <div class="detail-panel" id="panel-registrar" style="max-height:92vh;">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div>
+          <div class="dp-eyebrow" id="reg-eyebrow">Registrar sesión</div>
+          <div class="dp-title" id="reg-rutina-nombre">—</div>
+        </div>
+        <div class="dp-close" onclick="closePanel('panel-registrar')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body" id="panel-registrar-body">
+        <!-- Paso 1: resumen de sesión -->
+        <div id="reg-paso1">
+          <div style="background:var(--bg);border-radius:var(--radius-md);padding:14px;margin-bottom:16px;">
+            <div style="font-size:11px;color:var(--text-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;">Resumen</div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-size:13px;color:var(--text-2);">Fecha</div>
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);" id="reg-fecha">—</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-size:13px;color:var(--text-2);">Duración</div>
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">
+                <select id="reg-duracion" style="border:none;background:transparent;font-size:13px;font-weight:500;color:var(--text-1);outline:none;font-family:inherit;cursor:pointer;">
+                  <option>30 min</option><option selected>45 min</option><option>60 min</option><option>75 min</option><option>90 min</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <div style="font-size:13px;color:var(--text-2);">Tipo</div>
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);" id="reg-tipo">Rutina propia</div>
+            </div>
+          </div>
+          <div class="btn-primary" onclick="irEncuesta()">Continuar con la encuesta →</div>
+          <div class="btn-secondary" onclick="registrarSinEncuesta()">Registrar sin encuesta</div>
+        </div>
+
+        <!-- Paso 2: encuesta -->
+        <div id="reg-paso2" style="display:none;">
+          <div style="font-size:14px;font-weight:500;color:var(--text-1);margin-bottom:4px;">Encuesta del cliente</div>
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:18px;">Completá antes de finalizar el entrenamiento</div>
+
+          <!-- P1: dolor -->
+          <div class="enc-pregunta">
+            <div class="enc-num">1</div>
+            <div class="enc-texto">¿Tuviste algún dolor o molestia durante el entrenamiento?</div>
+            <div style="display:flex;gap:12px;margin-top:10px;">
+              <div class="enc-radio active" id="dolor-no" onclick="selDolor('no')">
+                <div class="enc-radio-dot"></div> No, ninguno
+              </div>
+              <div class="enc-radio" id="dolor-si" onclick="selDolor('si')">
+                <div class="enc-radio-dot"></div> Sí, tuve molestias
+              </div>
+            </div>
+          </div>
+
+          <!-- P2: energía -->
+          <div class="enc-pregunta">
+            <div class="enc-num">2</div>
+            <div class="enc-texto">¿Cómo sentiste tu nivel de energía hoy?</div>
+            <div class="enc-escala-wrap">
+              <div class="enc-escala" id="enc-energia">
+                <div class="enc-num-btn" onclick="selEscala('energia',1,this)">1</div>
+                <div class="enc-num-btn" onclick="selEscala('energia',2,this)">2</div>
+                <div class="enc-num-btn" onclick="selEscala('energia',3,this)">3</div>
+                <div class="enc-num-btn" onclick="selEscala('energia',4,this)">4</div>
+                <div class="enc-num-btn" onclick="selEscala('energia',5,this)">5</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                <div style="font-size:10px;color:var(--text-3);">Muy baja</div>
+                <div style="font-size:10px;color:var(--text-3);">Muy alta</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- P3: entrenamiento -->
+          <div class="enc-pregunta">
+            <div class="enc-num">3</div>
+            <div class="enc-texto">¿Qué tan bien sentiste que entrenaste?</div>
+            <div class="enc-escala-wrap">
+              <div class="enc-escala" id="enc-entreno">
+                <div class="enc-num-btn" onclick="selEscala('entreno',1,this)">1</div>
+                <div class="enc-num-btn" onclick="selEscala('entreno',2,this)">2</div>
+                <div class="enc-num-btn" onclick="selEscala('entreno',3,this)">3</div>
+                <div class="enc-num-btn" onclick="selEscala('entreno',4,this)">4</div>
+                <div class="enc-num-btn" onclick="selEscala('entreno',5,this)">5</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                <div style="font-size:10px;color:var(--text-3);">Muy mal</div>
+                <div style="font-size:10px;color:var(--text-3);">Excelente</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- P4: coach -->
+          <div class="enc-pregunta">
+            <div class="enc-num">4</div>
+            <div class="enc-texto">¿Cómo evaluás el servicio del coach hoy?</div>
+            <div class="enc-escala-wrap">
+              <div class="enc-escala" id="enc-coach">
+                <div class="enc-num-btn" onclick="selEscala('coach',1,this)">1</div>
+                <div class="enc-num-btn" onclick="selEscala('coach',2,this)">2</div>
+                <div class="enc-num-btn" onclick="selEscala('coach',3,this)">3</div>
+                <div class="enc-num-btn" onclick="selEscala('coach',4,this)">4</div>
+                <div class="enc-num-btn" onclick="selEscala('coach',5,this)">5</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                <div style="font-size:10px;color:var(--text-3);">Mejorable</div>
+                <div style="font-size:10px;color:var(--text-3);">Perfecto</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- P5: comentario -->
+          <div class="enc-pregunta" style="border:none;padding-bottom:0;">
+            <div class="enc-num">5</div>
+            <div class="enc-texto">¿Querés agregar algún comentario?</div>
+            <textarea id="enc-comentario" class="create-input" rows="3" placeholder="Lo que querés contarnos..." style="resize:none;margin-top:10px;line-height:1.5;"></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px;">
+            <div class="btn-secondary" style="flex:1;margin-bottom:0;" onclick="volverPaso1()">Cancelar</div>
+            <div class="btn-primary" style="flex:2;margin-bottom:0;" onclick="guardarSesion()">Guardar sesión</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-registrar" onclick="closePanel('panel-registrar')"></div>
+
+    <!-- ══ PANEL: MEMBRESÍA ══ -->
+    <div class="detail-panel" id="panel-membresia">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Mi membresía</div><div class="dp-title">Full Access</div></div>
+        <div class="dp-close" onclick="closePanel('panel-membresia')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:.5px solid var(--border-light);margin-bottom:12px;">
+            <div style="width:44px;height:44px;border-radius:var(--radius-md);background:var(--text-1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-credit-card" style="font-size:20px;color:#fff;"></i></div>
+            <div><div style="font-size:15px;font-weight:500;color:var(--text-1);">Full Access</div><div style="font-size:12px;color:var(--text-3);">CrossFit Norte · mensual</div></div>
+            <span class="badge badge-green" style="margin-left:auto;">Activa</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid var(--border-light);"><div style="font-size:13px;color:var(--text-2);">Precio</div><div style="font-size:13px;font-weight:500;">$18.000/mes</div></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid var(--border-light);"><div style="font-size:13px;color:var(--text-2);">Acceso</div><div style="font-size:13px;font-weight:500;">Ilimitado</div></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid var(--border-light);"><div style="font-size:13px;color:var(--text-2);">Inicio</div><div style="font-size:13px;font-weight:500;">1 ene 2025</div></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;"><div style="font-size:13px;color:var(--text-2);">Vencimiento</div><div style="font-size:13px;font-weight:500;color:var(--amber);">30 jun 2025</div></div>
+        </div>
+        <div class="btn-primary" onclick="closePanel('panel-membresia');showToast('Membresía renovada ✓','success')">Renovar membresía</div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-membresia" onclick="closePanel('panel-membresia')"></div>
+
+    <!-- ══ PANEL: HISTORIAL DE PAGOS ══ -->
+    <div class="detail-panel" id="panel-pagos">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Membresía</div><div class="dp-title">Historial de pagos</div></div>
+        <div class="dp-close" onclick="closePanel('panel-pagos')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div class="card">
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Full Access — junio 2025</div><div class="row-sub">1 jun 2025</div></div><div class="row-right"><div class="row-val">$18.000</div><div style="font-size:10px;color:var(--green);">Pagado</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Full Access — mayo 2025</div><div class="row-sub">1 may 2025</div></div><div class="row-right"><div class="row-val">$18.000</div><div style="font-size:10px;color:var(--green);">Pagado</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Full Access — abril 2025</div><div class="row-sub">1 abr 2025</div></div><div class="row-right"><div class="row-val">$18.000</div><div style="font-size:10px;color:var(--green);">Pagado</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Full Access — marzo 2025</div><div class="row-sub">1 mar 2025</div></div><div class="row-right"><div class="row-val">$18.000</div><div style="font-size:10px;color:var(--green);">Pagado</div></div></div>
+          <div class="row-item"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Full Access — febrero 2025</div><div class="row-sub">1 feb 2025</div></div><div class="row-right"><div class="row-val">$18.000</div><div style="font-size:10px;color:var(--green);">Pagado</div></div></div>
+          <div class="row-item" style="border:none;padding-bottom:0;"><div class="row-icon" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-check"></i></div><div><div class="row-name">Full Access — enero 2025</div><div class="row-sub">1 ene 2025</div></div><div class="row-right"><div class="row-val">$18.000</div><div style="font-size:10px;color:var(--green);">Pagado</div></div></div>
+        </div>
+        <div style="text-align:center;padding:12px 0;font-size:12px;color:var(--text-3);">Total pagado en 2025: $108.000</div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-pagos" onclick="closePanel('panel-pagos')"></div>
+
+    <!-- ══ PANEL: EDITAR PERFIL ══ -->
+    <div class="detail-panel" id="panel-editar-perfil">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Configuración</div><div class="dp-title">Datos personales</div></div>
+        <div class="dp-close" onclick="closePanel('panel-editar-perfil')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:20px;">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;color:#fff;margin-bottom:10px;" id="edit-av-preview">LR</div>
+          <div style="font-size:12px;color:var(--accent);cursor:pointer;" onclick="showToast('Cambio de foto próximamente','info')">Cambiar foto</div>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Nombre</label>
+          <input class="create-input" id="edit-nombre" value="Lucas Romero"/>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Email</label>
+          <input class="create-input" id="edit-email" value="lucas.romero@email.com" type="email"/>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Teléfono</label>
+          <input class="create-input" id="edit-telefono" value="+54 11 4567-8901" type="tel"/>
+        </div>
+        <div class="create-field">
+          <label class="create-label">Fecha de nacimiento</label>
+          <input class="create-input" id="edit-nacimiento" value="1994-08-15" type="date"/>
+        </div>
+        <div class="btn-primary" onclick="guardarPerfil()">Guardar cambios</div>
+        <div class="btn-secondary" onclick="closePanel('panel-editar-perfil')">Cancelar</div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-editar-perfil" onclick="closePanel('panel-editar-perfil')"></div>
+
+    <!-- ══ PANEL: PRIVACIDAD ══ -->
+    <div class="detail-panel" id="panel-privacidad">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div><div class="dp-eyebrow">Configuración</div><div class="dp-title">Privacidad</div></div>
+        <div class="dp-close" onclick="closePanel('panel-privacidad')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <div class="card">
+          <div class="mod-row"><div class="mod-ic" style="background:var(--accent-bg);color:var(--accent);"><i class="ti ti-eye"></i></div><div><div class="mod-nm">Perfil público en la comunidad</div><div class="mod-de">Otros miembros pueden ver tu perfil</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="mod-row"><div class="mod-ic" style="background:var(--purple-bg);color:var(--purple);"><i class="ti ti-trophy"></i></div><div><div class="mod-nm">Mostrar mis logros en el feed</div><div class="mod-de">Tus PRs y hitos aparecen en la comunidad</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="mod-row"><div class="mod-ic" style="background:var(--green-bg);color:var(--green);"><i class="ti ti-chart-line"></i></div><div><div class="mod-nm">Compartir progreso con mi coach</div><div class="mod-de">El coach puede ver tus métricas completas</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="mod-row" style="border:none;"><div class="mod-ic" style="background:var(--red-bg);color:var(--red);"><i class="ti ti-trash"></i></div><div><div class="mod-nm">Eliminar mi cuenta</div><div class="mod-de" style="color:var(--red);">Esta acción no se puede deshacer</div></div><div onclick="showToast('Contactá con recepción para eliminar tu cuenta','info')" style="font-size:11px;color:var(--red);cursor:pointer;">Solicitar →</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-privacidad" onclick="closePanel('panel-privacidad')"></div>
+
+
+    <!-- ══ PANEL: PUBLICAR OBJETIVO CUMPLIDO ══ -->
+    <div class="detail-panel" id="panel-pub-objetivo">
+      <div class="dp-handle"></div>
+      <div class="dp-header">
+        <div>
+          <div class="dp-eyebrow">🎉 ¡Objetivo cumplido!</div>
+          <div class="dp-title">Compartir logro</div>
+        </div>
+        <div class="dp-close" onclick="closePanel('panel-pub-objetivo')"><i class="ti ti-x"></i></div>
+      </div>
+      <div class="dp-body">
+        <!-- Preview del post -->
+        <div style="background:linear-gradient(135deg,var(--accent-bg),#F4F3FF);border:0.5px solid #C4D5F8;border-radius:var(--radius-lg);padding:16px;margin-bottom:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#185FA5;">LR</div>
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--text-1);">Lucas Romero</div>
+              <div style="font-size:10px;color:var(--text-3);">CrossFit Norte · ahora</div>
+            </div>
+          </div>
+          <textarea id="pub-obj-texto" class="create-input" rows="3" style="resize:none;line-height:1.5;margin-bottom:10px;font-size:13px;" placeholder="Contale a la comunidad cómo llegaste...">¡Objetivo cumplido! 💪</textarea>
+          <!-- Logro card preview -->
+          <div style="background:var(--surface);border-radius:var(--radius-md);padding:12px 14px;display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="ti ti-trophy" style="font-size:18px;color:#fff;"></i>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--accent);font-weight:500;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Objetivo alcanzado</div>
+              <div style="font-size:14px;font-weight:500;color:var(--text-1);" id="pub-obj-nombre">—</div>
+              <div style="font-size:11px;color:var(--text-3);" id="pub-obj-valores">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-primary" onclick="publicarEnFeed()">
+          <i class="ti ti-send" style="margin-right:6px;"></i>Publicar en el feed
+        </div>
+        <div class="btn-secondary" onclick="closePanel('panel-pub-objetivo');showToast('Progreso actualizado ✓','success')">
+          No publicar
+        </div>
+      </div>
+    </div>
+    <div class="panel-overlay" id="ov-pub-objetivo" onclick="closePanel('panel-pub-objetivo')"></div>
+</body>
+</html>
